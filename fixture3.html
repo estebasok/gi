@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixture | Torneo San Carlos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" type="image/jpg" href="./bal.png">
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --primary-dark: #6c3483;
+            --secondary: #3498db;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #e6e6e6;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #12bff3;
+            --info: #17a2b8;
+            --champions-blue: #003366;
+            --champions-silver: #c0c0c0;
+            --champions-gold: #006eff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--darker), var(--primary-dark));
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 150px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .active {
+            background-color: #16213e;
+            box-shadow: 0 2px 8px #16213e;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+             url('https://images.unsplash.com/photo-1543357480-c60d400e2ef9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(142, 68, 173, 0.3),
+                rgba(52, 152, 219, 0.3)
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.6);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        /* Estilos para el fixture */
+        .fixture-controls {
+            background-color: var(--darker);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .fixture-round {
+            margin-bottom: 2rem;
+            background-color: var(--darker);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .round-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .round-date {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .matches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .match-card {
+            background: linear-gradient(135deg, rgba(46, 49, 146, 0.2), rgba(27, 20, 100, 0.2));
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .match-card.played {
+            border-left-color: var(--success);
+        }
+
+        .match-card.playing {
+            border-left-color: var(--info);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(23, 162, 184, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(23, 162, 184, 0);
+            }
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .match-team {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .match-vs {
+            margin: 0 1rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .match-score {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .score-input {
+            width: 40px;
+            text-align: center;
+            padding: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .score-separator {
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .match-field {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .match-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-scheduled {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+
+        .status-playing {
+            background-color: var(--info);
+            color: white;
+        }
+
+        .status-played {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .team-logo-small {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilos para el sorteo Champions League */
+        .sorteo-champions {
+            background: linear-gradient(135deg, var(--champions-blue), var(--darker));
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.3);
+        }
+
+        .champions-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .champions-header h3 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--champions-gold), var(--champions-silver));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .champions-header p {
+            color: var(--champions-silver);
+            font-size: 1.1rem;
+        }
+
+        .bombos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            justify-items: center;
+        }
+
+        .bombo {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            /* Aquí pondrás tu imagen de bombo */
+            background-image: url('./imagen_2025-09-24_201125670-removebg-preview.png');
+        }
+
+        .bombo:hover:not(.disabled) {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4);
+            filter: brightness(1.2);
+        }
+
+        .bombo.active {
+            animation: shake 0.8s ease-in-out;
+            filter: brightness(1.3) saturate(1.5);
+        }
+
+        .bombo.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+
+        @keyframes shake {
+            0%, 20%, 50%, 80%, 100% { 
+                transform: translateX(0) scale(1.1); 
+            }
+            10% { 
+                transform: translateX(-10px) scale(1.1) rotate(-5deg); 
+            }
+            30% { 
+                transform: translateX(10px) scale(1.1) rotate(5deg); 
+            }
+            60% { 
+                transform: translateX(-8px) scale(1.1) rotate(-3deg); 
+            }
+            70% { 
+                transform: translateX(8px) scale(1.1) rotate(3deg); 
+            }
+        }
+
+        .bombo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(192, 192, 192, 0.3));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bombo-label {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+        }
+
+        .bombo-count {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--champions-blue);
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-reveal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--champions-blue), var(--primary));
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: revealTeam 2s ease-in-out;
+            max-width: 400px;
+            width: 90%;
+            border: 3px solid var(--champions-gold);
+        }
+
+        @keyframes revealTeam {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotate(-180deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .team-reveal-content {
+            color: white;
+        }
+
+        .team-reveal img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid var(--champions-gold);
+        }
+
+        .team-reveal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--champions-gold);
+        }
+
+        .team-reveal p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sorteo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1999;
+            display: none;
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .group-card {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(22, 33, 62, 0.8));
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--champions-gold);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            min-height: 200px;
+        }
+
+        .group-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--champions-gold);
+        }
+
+        .group-header h4 {
+            font-size: 1.4rem;
+            color: var(--champions-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .group-header p {
+            color: var(--champions-silver);
+            font-size: 0.9rem;
+        }
+
+        .group-teams-list {
+            list-style: none;
+        }
+
+        .group-team-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            animation: slideInTeam 0.6s ease-out;
+            border-left: 3px solid var(--champions-gold);
+        }
+
+        @keyframes slideInTeam {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .group-team-item img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid var(--champions-silver);
+        }
+
+        .group-team-item span {
+            font-weight: 500;
+            color: white;
+        }
+
+        .sorteo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-champions {
+            background: linear-gradient(45deg, var(--champions-gold), #209fda);
+            color: var(--champions-blue);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-champions:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-champions:disabled {
+            background: #666;
+            color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Modal mejorado */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--darker), var(--champions-blue));
+            padding: 2rem;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 1200px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            max-height: 95vh;
+            overflow-y: auto;
+            border: 2px solid var(--champions-gold);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--champions-gold);
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--champions-gold), var(--champions-silver));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--champions-gold);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Resto de estilos originales */
+        footer {
+            background-color: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Estilos para administrador */
+        .admin-bar {
+            background-color: var(--primary-dark);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-bar p {
+            color: var(--light);
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .admin-nav-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .admin-nav-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .generate-fixture-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .generate-fixture-btn:hover {
+            background-color: #27ae60;
+        }
+
+        /* Modal de login */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-form {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .error-message {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .fixture-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .matches-container {
+                grid-template-columns: 1fr;
+            }
+
+            .match-teams {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .groups-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sorteo-controls {
+                flex-direction: column;
+            }
+
+            .bombos-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .bombo {
+                width: 140px;
+                height: 140px;
+            }
+
+            .modal-content {
+                width: 98%;
+                padding: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal de Login -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-form">
+            <h2>Iniciar Sesión como Administrador</h2>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" placeholder="Ingresa tu usuario">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="Ingresa tu contraseña">
+            </div>
+            <button class="login-btn" id="loginBtn">Ingresar</button>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+    </div>
+
+    <!-- Overlay para el sorteo -->
+    <div class="sorteo-overlay" id="sorteoOverlay"></div>
+
+    <!-- Modal de Sorteo Champions -->
+    <div class="modal" id="sorteoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sorteo Champions League Style</h2>
+                <button class="close-modal" id="closeSorteoModal">&times;</button>
+            </div>
+            
+            <div class="sorteo-champions">
+                <div class="champions-header">
+                    <h3>Sorteo de Grupos - Torneo San Carlos</h3>
+                    <p>Haz clic en los bombos para sortear los equipos</p>
+                </div>
+                
+                <div id="sorteoInfo" class="champions-header">
+                    <p><strong>Equipos registrados:</strong> <span id="teamsCount">0</span></p>
+                    <p><strong>Grupos a crear:</strong> <span id="groupsCount">0</span></p>
+                </div>
+                
+                <div class="bombos-container" id="bombosContainer">
+                    <!-- Los bombos se generarán dinámicamente -->
+                </div>
+                
+                <div class="sorteo-controls">
+                    <button class="btn-champions" id="iniciarSorteoBtn">Iniciar Sorteo</button>
+                    <button class="btn-champions" id="reiniciarSorteoBtn">Reiniciar Sorteo</button>
+                    <button class="btn-champions" id="generarFixtureBtn" disabled>Generar Fixture</button>
+                    <button class="btn-champions" id="confirmarFixtureBtn" disabled>Confirmar Fixture</button>
+                </div>
+                
+                <div class="groups-grid" id="groupsGrid">
+                    <!-- Los grupos se mostrarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="./imagen_2025-04-18_202511682-removebg-preview.png" alt="Logo Torneo San Carlos">
+                <div class="logo-text">
+                    <h1>Torneo San Carlos</h1>
+                    <p>Fixture del Torneo 2025</p>
+                </div>
+            </div>
+            <nav>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reglamento.html">Reglamento</a></li>
+                    <li><a href="fixture.html" class="active">Fixture</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li>
+                        <button class="admin-nav-btn" id="adminLoginBtn">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </button>
+                    </li>
+                    <li id="adminLogoutItem" style="display: none;">
+                        <button class="admin-nav-btn logout-btn" id="adminLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Fixture del Torneo</h2>
+                <p>
+                    Consulta todos los partidos programados para el torneo de microfútbol San Carlos.
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel de administración (solo visible para administradores) -->
+        <div id="admin-panel" style="display: none;">
+            <div class="fixture-controls">
+                <div>
+                    <h3>Panel de Administración</h3>
+                    <p>Gestiona el fixture del torneo</p>
+                </div>
+                <div>
+                    <button class="generate-fixture-btn" id="generate-fixture-btn">
+                        <i class="fas fa-trophy"></i> Sorteo Champions
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de fixture -->
+        <section>
+            <h2 class="section-title">Calendario de Partidos</h2>
+            <div id="fixture-container">
+                <!-- El fixture se generará aquí -->
+                <div class="empty-state">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>No hay fixture generado</h3>
+                    <p>El administrador debe generar el fixture del torneo</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">
+                © 2023 Torneo San Carlos de Microfútbol. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales para el sorteo
+        let equiposDisponibles = [];
+        let gruposCreados = [];
+        let equiposPorBombo = [];
+        let sorteoEnProceso = false;
+        let bombosDisponibles = [];
+
+        // Base de datos simulada - inicializar con equipos de ejemplo
+        const DB_KEYS = {
+            TEAMS: 'sanCarlosTeams',
+            MATCHES: 'sanCarlosMatches',
+            FIXTURE: 'sanCarlosFixture',
+            GROUPS: 'sanCarlosGroups',
+            ADMIN_LOGGED_IN: 'adminLoggedIn'
+        };
+
+        // Estados de partido
+        const MATCH_STATUS = {
+            SCHEDULED: 'scheduled',
+            PLAYING: 'playing',
+            PLAYED: 'played'
+        };
+
+        // Credenciales de administrador
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'torneo2025'
+        };
+
+        // Inicializar la base de datos con equipos de ejemplo
+        function initDatabase() {
+            if (!localStorage.getItem(DB_KEYS.TEAMS)) {
+                const equiposEjemplo = [
+                    { id: 1, name: 'Real Madrid', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Real-Madrid-Logo.png' },
+                    { id: 2, name: 'Barcelona', logo: 'https://logoeps.com/wp-content/uploads/2013/03/barcelona-vector-logo.png' },
+                    { id: 3, name: 'Manchester City', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Manchester-City-Logo.png' },
+                    { id: 4, name: 'Bayern Munich', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Bayern-Munich-Logo.png' },
+                    { id: 5, name: 'PSG', logo: 'https://logos-world.net/wp-content/uploads/2020/06/PSG-Logo.png' },
+                    { id: 6, name: 'Liverpool', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Liverpool-Logo.png' },
+                    { id: 7, name: 'Chelsea', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Chelsea-Logo.png' },
+                    { id: 8, name: 'Juventus', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Juventus-Logo.png' },
+                    { id: 9, name: 'Arsenal', logo: 'https://logos-world.net/wp-content/uploads/2020/06/Arsenal-Logo.png' }
+                ];
+                localStorage.setItem(DB_KEYS.TEAMS, JSON.stringify(equiposEjemplo));
+            }
+            if (!localStorage.getItem(DB_KEYS.MATCHES)) {
+                localStorage.setItem(DB_KEYS.MATCHES, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.FIXTURE)) {
+                localStorage.setItem(DB_KEYS.FIXTURE, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.GROUPS)) {
+                localStorage.setItem(DB_KEYS.GROUPS, JSON.stringify([]));
+            }
+        }
+
+        // Función para verificar si el usuario es administrador
+        function isAdmin() {
+            return localStorage.getItem(DB_KEYS.ADMIN_LOGGED_IN) === 'true';
+        }
+
+        // Función para verificar sesión de administrador
+        function checkAdminSession() {
+            if (isAdmin()) {
+                document.getElementById('admin-panel').style.display = 'block';
+                document.getElementById('adminLogoutItem').style.display = 'block';
+                document.getElementById('adminLoginBtn').style.display = 'none';
+                
+                // Agregar event listener para el botón de generar fixture
+                document.getElementById('generate-fixture-btn').addEventListener('click', openSorteoModal);
+            } else {
+                document.getElementById('admin-panel').style.display = 'none';
+                document.getElementById('adminLogoutItem').style.display = 'none';
+                document.getElementById('adminLoginBtn').style.display = 'block';
+            }
+        }
+
+        // Función para abrir el modal de sorteo
+        function openSorteoModal() {
+            const teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+            
+            if (teams.length < 2) {
+                alert('Se necesitan al menos 2 equipos para generar un fixture');
+                return;
+            }
+            
+            equiposDisponibles = [...teams];
+            document.getElementById('teamsCount').textContent = teams.length;
+            
+            // Calcular número de grupos según especificaciones
+            const numGroups = calculateOptimalGroups(teams.length);
+            document.getElementById('groupsCount').textContent = numGroups;
+            
+            document.getElementById('sorteoModal').style.display = 'flex';
+            
+            // Reiniciar variables
+            gruposCreados = [];
+            equiposPorBombo = [];
+            sorteoEnProceso = false;
+            
+            // Crear grupos vacíos (máximo 4 equipos por grupo)
+            for (let i = 0; i < numGroups; i++) {
+                gruposCreados.push({
+                    id: `grupo-${i + 1}`,
+                    name: `Grupo ${String.fromCharCode(65 + i)}`, // A, B, C, D, E, F
+                    teams: []
+                });
+            }
+            
+            // Crear bombos y mostrar grupos
+            crearBombos();
+            mostrarGrupos();
+            
+            // Actualizar estado de botones
+            document.getElementById('iniciarSorteoBtn').disabled = false;
+            document.getElementById('generarFixtureBtn').disabled = true;
+            document.getElementById('confirmarFixtureBtn').disabled = true;
+        }
+
+        // Función para calcular el número óptimo de grupos (máximo 4 equipos por grupo)
+        function calculateOptimalGroups(numTeams) {
+            // Si hay 2-4 equipos: 1 grupo
+            if (numTeams >= 2 && numTeams <= 4) return 1;
+            
+            // Si hay 5-8 equipos: 2 grupos  
+            if (numTeams >= 5 && numTeams <= 8) return 2;
+            
+            // Si hay 9-12 equipos: 3 grupos
+            if (numTeams >= 9 && numTeams <= 12) return 3;
+            
+            // Si hay 13-16 equipos: 4 grupos
+            if (numTeams >= 13 && numTeams <= 16) return 4;
+            
+            // Si hay 17-20 equipos: 5 grupos
+            if (numTeams >= 17 && numTeams <= 20) return 5;
+            
+            // Si hay 21-24 equipos: 6 grupos
+            if (numTeams >= 21 && numTeams <= 24) return 6;
+            
+            // Para más equipos, calcular dinámicamente (máximo 4 por grupo)
+            return Math.ceil(numTeams / 4);
+        }
+
+        // Función para crear los bombos
+        function crearBombos() {
+            const bombosContainer = document.getElementById('bombosContainer');
+            bombosContainer.innerHTML = '';
+            
+            // Determinar número de bombos (máximo 4 bombos para distribución equilibrada)
+            const numBombos = Math.min(4, Math.max(2, Math.ceil(equiposDisponibles.length / 3)));
+            const equiposPorBomboCalc = Math.ceil(equiposDisponibles.length / numBombos);
+            
+            // Mezclar equipos aleatoriamente
+            const equiposMezclados = [...equiposDisponibles].sort(() => Math.random() - 0.5);
+            
+            equiposPorBombo = [];
+            bombosDisponibles = [];
+            
+            for (let i = 0; i < numBombos; i++) {
+                const inicio = i * equiposPorBomboCalc;
+                const fin = Math.min(inicio + equiposPorBomboCalc, equiposMezclados.length);
+                const equiposBombo = equiposMezclados.slice(inicio, fin);
+                
+                if (equiposBombo.length > 0) {
+                    equiposPorBombo.push(equiposBombo);
+                    bombosDisponibles.push(i);
+                    
+                    const bombo = document.createElement('div');
+                    bombo.className = 'bombo disabled'; // Empezar deshabilitado
+                    bombo.dataset.bomboIndex = i;
+                    
+                    bombo.innerHTML = `
+                        <div class="bombo-overlay">
+                            <div class="bombo-label">Bombo ${i + 1}</div>
+                            <div class="bombo-count">${equiposBombo.length}</div>
+                        </div>
+                    `;
+                    
+                    bombo.addEventListener('click', () => sortearEquipoDeBombo(i));
+                    bombosContainer.appendChild(bombo);
+                }
+            }
+        }
+
+        // Función para iniciar el sorteo
+        function iniciarSorteo() {
+            sorteoEnProceso = true;
+            document.getElementById('iniciarSorteoBtn').disabled = true;
+            document.getElementById('reiniciarSorteoBtn').disabled = false;
+            
+            // Habilitar bombos
+            const bombos = document.querySelectorAll('.bombo');
+            bombos.forEach(bombo => {
+                bombo.classList.remove('disabled');
+            });
+            
+            alert('¡Sorteo iniciado! Ahora puedes hacer clic en los bombos para sortear los equipos.');
+        }
+
+        // Función para sortear un equipo de un bombo específico
+        function sortearEquipoDeBombo(bomboIndex) {
+            if (!sorteoEnProceso) {
+                alert('Primero debes iniciar el sorteo');
+                return;
+            }
+            
+            if (!bombosDisponibles.includes(bomboIndex)) {
+                alert('Este bombo ya no tiene equipos disponibles');
+                return;
+            }
+            
+            const equiposBombo = equiposPorBombo[bomboIndex];
+            if (equiposBombo.length === 0) {
+                return;
+            }
+            
+            // Animación del bombo
+            const bombo = document.querySelector(`[data-bombo-index="${bomboIndex}"]`);
+            bombo.classList.add('active');
+            
+            // Mostrar overlay
+            document.getElementById('sorteoOverlay').style.display = 'block';
+            
+            setTimeout(() => {
+                // Seleccionar equipo aleatorio
+                const equipoIndex = Math.floor(Math.random() * equiposBombo.length);
+                const equipoSeleccionado = equiposBombo.splice(equipoIndex, 1)[0];
+                
+                // Actualizar contador del bombo
+                bombo.querySelector('.bombo-count').textContent = equiposBombo.length;
+                
+                // Si el bombo se queda vacío, deshabilitarlo
+                if (equiposBombo.length === 0) {
+                    bombo.classList.add('disabled');
+                    bombosDisponibles = bombosDisponibles.filter(b => b !== bomboIndex);
+                }
+                
+                // Asignar equipo al grupo con menos equipos (máximo 4 por grupo)
+                const grupoDestino = gruposCreados
+                    .filter(grupo => grupo.teams.length < 4) // Solo grupos con menos de 4 equipos
+                    .reduce((prev, curr) => 
+                        prev.teams.length <= curr.teams.length ? prev : curr
+                    );
+                
+                if (grupoDestino) {
+                    grupoDestino.teams.push(equipoSeleccionado);
+                    
+                    // Mostrar animación del equipo revelado
+                    mostrarEquipoRevelado(equipoSeleccionado, grupoDestino);
+                } else {
+                    alert('Error: No se pudo asignar el equipo a ningún grupo');
+                }
+                
+                bombo.classList.remove('active');
+                
+            }, 1200);
+        }
+
+        // Función para mostrar el equipo revelado con animación
+        function mostrarEquipoRevelado(equipo, grupo) {
+            const teamReveal = document.createElement('div');
+            teamReveal.className = 'team-reveal';
+            
+            teamReveal.innerHTML = `
+                <div class="team-reveal-content">
+                    <img src="${equipo.logo}" alt="${equipo.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 100 100\\"><circle cx=\\"50\\" cy=\\"50\\" r=\\"40\\" fill=\\"%23ccc\\"/></svg>'">
+                    <h3>${equipo.name}</h3>
+                    <p>Asignado al ${grupo.name}</p>
+                    <button class="btn-champions" onclick="cerrarReveal(this)">Continuar</button>
+                </div>
+            `;
+            
+            document.body.appendChild(teamReveal);
+            
+            // Actualizar vista de grupos
+            setTimeout(() => {
+                mostrarGrupos();
+            }, 500);
+            
+            // Auto-cerrar después de 4 segundos
+            setTimeout(() => {
+                if (teamReveal.parentNode) {
+                    cerrarReveal(teamReveal);
+                }
+            }, 4000);
+        }
+
+        // Función para cerrar el reveal del equipo
+        function cerrarReveal(element) {
+            const reveal = element.closest ? element.closest('.team-reveal') : element;
+            if (reveal && reveal.parentNode) {
+                reveal.parentNode.removeChild(reveal);
+            }
+            document.getElementById('sorteoOverlay').style.display = 'none';
+            
+            // Verificar si el sorteo ha terminado
+            const equiposRestantes = equiposPorBombo.reduce((total, bombo) => total + bombo.length, 0);
+            if (equiposRestantes === 0) {
+                finalizarSorteo();
+            }
+        }
+
+        // Función para finalizar el sorteo
+        function finalizarSorteo() {
+            setTimeout(() => {
+                alert('¡Sorteo completado! Todos los equipos han sido asignados a sus grupos.');
+                document.getElementById('generarFixtureBtn').disabled = false;
+                
+                // Deshabilitar todos los bombos
+                const bombos = document.querySelectorAll('.bombo');
+                bombos.forEach(bombo => {
+                    bombo.classList.add('disabled');
+                });
+            }, 1000);
+        }
+
+        // Función para mostrar los grupos
+        function mostrarGrupos() {
+            const groupsGrid = document.getElementById('groupsGrid');
+            groupsGrid.innerHTML = '';
+            
+            gruposCreados.forEach(grupo => {
+                const groupCard = document.createElement('div');
+                groupCard.className = 'group-card';
+                
+                let teamsHTML = '';
+                if (grupo.teams.length === 0) {
+                    teamsHTML = '<li class="group-team-item"><span>Esperando equipos...</span></li>';
+                } else {
+                    grupo.teams.forEach((team, index) => {
+                        teamsHTML += `
+                            <li class="group-team-item" style="animation-delay: ${index * 0.1}s">
+                                <img src="${team.logo}" alt="${team.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 100 100\\"><circle cx=\\"50\\" cy=\\"50\\" r=\\"40\\" fill=\\"%23ccc\\"/></svg>'">
+                                <span>${team.name}</span>
+                            </li>
+                        `;
+                    });
+                }
+                
+                groupCard.innerHTML = `
+                    <div class="group-header">
+                        <h4>${grupo.name}</h4>
+                        <p>${grupo.teams.length}/4 equipos</p>
+                    </div>
+                    <ul class="group-teams-list">${teamsHTML}</ul>
+                `;
+                
+                groupsGrid.appendChild(groupCard);
+            });
+        }
+
+        // Función para reiniciar el sorteo
+        function reiniciarSorteo() {
+            if (confirm('¿Estás seguro de que quieres reiniciar el sorteo? Se perderán todos los grupos actuales.')) {
+                openSorteoModal();
+            }
+        }
+
+        // Función para generar fixture (solo a partir del sorteo)
+        function generarFixture() {
+            // Verificar que el sorteo esté completado
+            if (gruposCreados.length === 0 || gruposCreados.some(g => g.teams.length === 0)) {
+                alert('Primero debes completar el sorteo de grupos');
+                return;
+            }
+            
+            const equiposRestantes = equiposPorBombo.reduce((total, bombo) => total + bombo.length, 0);
+            if (equiposRestantes > 0) {
+                alert('El sorteo aún no ha terminado. Completa el sorteo antes de generar el fixture.');
+                return;
+            }
+            
+            const matches = [];
+            const fields = ['Cancha 1', 'Cancha 2', 'Cancha 3'];
+            const times = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'];
+            
+            let matchCounter = 0;
+            
+            // Generar partidos SOLO para los grupos creados en el sorteo
+            gruposCreados.forEach(grupo => {
+                const teams = grupo.teams;
+                
+                if (teams.length < 2) {
+                    return; // Saltar grupos con menos de 2 equipos
+                }
+                
+                // Crear todos los emparejamientos posibles dentro del grupo
+                for (let i = 0; i < teams.length; i++) {
+                    for (let j = i + 1; j < teams.length; j++) {
+                        const date = new Date();
+                        // Distribuir partidos en diferentes fechas (cada 2-3 días)
+                        date.setDate(date.getDate() + Math.floor(matchCounter / 6) * 3 + 1);
+                        
+                        matches.push({
+                            id: 'match-' + Date.now() + '-' + matchCounter + Math.random().toString(36).substr(2, 6),
+                            team1: {
+                                id: teams[i].id,
+                                name: teams[i].name,
+                                logo: teams[i].logo
+                            },
+                            team2: {
+                                id: teams[j].id,
+                                name: teams[j].name,
+                                logo: teams[j].logo
+                            },
+                            group: grupo.name,
+                            date: date.toISOString().split('T')[0],
+                            time: times[matchCounter % times.length],
+                            field: fields[matchCounter % fields.length],
+                            score1: null,
+                            score2: null,
+                            status: MATCH_STATUS.SCHEDULED
+                        });
+                        
+                        matchCounter++;
+                    }
+                }
+            });
+            
+            // Guardar fixture temporalmente para vista previa
+            window.fixturePreview = matches;
+            
+            document.getElementById('confirmarFixtureBtn').disabled = false;
+            alert(`Fixture generado: ${matches.length} partidos creados a partir del sorteo de grupos`);
+        }
+
+        // Función para confirmar y guardar el fixture
+        function confirmarFixture() {
+            if (!window.fixturePreview) {
+                alert('Primero debes generar el fixture');
+                return;
+            }
+            
+            // Guardar grupos y fixture
+            localStorage.setItem(DB_KEYS.GROUPS, JSON.stringify(gruposCreados));
+            localStorage.setItem(DB_KEYS.MATCHES, JSON.stringify(window.fixturePreview));
+            localStorage.setItem(DB_KEYS.FIXTURE, JSON.stringify(window.fixturePreview));
+            
+            // Cerrar modal
+            document.getElementById('sorteoModal').style.display = 'none';
+            
+            // Recargar fixture en la página principal
+            loadFixture();
+            
+            alert('¡Fixture generado y guardado correctamente!');
+        }
+
+        // Función para cargar fixture en la página principal
+        function loadFixture() {
+            const fixture = JSON.parse(localStorage.getItem(DB_KEYS.FIXTURE)) || [];
+            const fixtureContainer = document.getElementById('fixture-container');
+            
+            if (fixture.length === 0) {
+                fixtureContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar"></i>
+                        <h3>No hay fixture generado</h3>
+                        <p>El administrador debe realizar el sorteo y generar el fixture del torneo</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Agrupar partidos por fecha
+            const matchesByDate = {};
+            fixture.forEach(match => {
+                const dateKey = match.date;
+                if (!matchesByDate[dateKey]) {
+                    matchesByDate[dateKey] = [];
+                }
+                matchesByDate[dateKey].push(match);
+            });
+            
+            fixtureContainer.innerHTML = '';
+            Object.keys(matchesByDate).sort().forEach(date => {
+                const roundElement = document.createElement('div');
+                roundElement.className = 'fixture-round fade-in';
+                
+                const dateObj = new Date(date);
+                const formattedDate = dateObj.toLocaleDateString('es-ES', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                roundElement.innerHTML = `
+                    <div class="round-title">
+                        <span>${formattedDate}</span>
+                        <span class="round-date">${matchesByDate[date].length} partidos</span>
+                    </div>
+                    <div class="matches-container"></div>
+                `;
+                
+                const matchesContainer = roundElement.querySelector('.matches-container');
+                
+                matchesByDate[date].forEach(match => {
+                    const matchElement = document.createElement('div');
+                    matchElement.className = `match-card ${match.status === MATCH_STATUS.PLAYED ? 'played' : ''} ${match.status === MATCH_STATUS.PLAYING ? 'playing' : ''}`;
+                    
+                    let scoreSection = '';
+                    if (match.status === MATCH_STATUS.PLAYED) {
+                        scoreSection = `
+                            <div class="match-score">
+                                <span>${match.score1}</span>
+                                <span class="score-separator">-</span>
+                                <span>${match.score2}</span>
+                            </div>
+                        `;
+                    } else if (match.status === MATCH_STATUS.PLAYING) {
+                        scoreSection = `
+                            <div class="match-score">
+                                <span>${match.score1 || 0}</span>
+                                <span class="score-separator">-</span>
+                                <span>${match.score2 || 0}</span>
+                            </div>
+                        `;
+                    }
+                    
+                    matchElement.innerHTML = `
+                        <div class="match-teams">
+                            <div class="match-team">
+                                <img src="${match.team1.logo}" class="team-logo-small" alt="${match.team1.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 100 100\\"><circle cx=\\"50\\" cy=\\"50\\" r=\\"40\\" fill=\\"%23ccc\\"/></svg>'">
+                                <span>${match.team1.name}</span>
+                            </div>
+                            <div class="match-vs">VS</div>
+                            <div class="match-team">
+                                <img src="${match.team2.logo}" class="team-logo-small" alt="${match.team2.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 100 100\\"><circle cx=\\"50\\" cy=\\"50\\" r=\\"40\\" fill=\\"%23ccc\\"/></svg>'">
+                                <span>${match.team2.name}</span>
+                            </div>
+                        </div>
+                        ${scoreSection}
+                        <div class="match-info">
+                            <div class="match-field">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${match.field} - ${match.time}</span>
+                            </div>
+                            <div class="match-status ${match.status === MATCH_STATUS.SCHEDULED ? 'status-scheduled' : ''} ${match.status === MATCH_STATUS.PLAYING ? 'status-playing' : ''} ${match.status === MATCH_STATUS.PLAYED ? 'status-played' : ''}">
+                                <span>${match.group}</span> - 
+                                ${match.status === MATCH_STATUS.SCHEDULED ? 'Programado' : ''}
+                                ${match.status === MATCH_STATUS.PLAYING ? 'En Juego' : ''}
+                                ${match.status === MATCH_STATUS.PLAYED ? 'Finalizado' : ''}
+                            </div>
+                        </div>
+                    `;
+                    
+                    matchesContainer.appendChild(matchElement);
+                });
+                
+                fixtureContainer.appendChild(roundElement);
+            });
+        }
+
+        // Inicializar la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar base de datos
+            initDatabase();
+            
+            // Verificar si es administrador
+            checkAdminSession();
+            
+            // Cargar fixture
+            loadFixture();
+            
+            // Menu hamburguesa
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+
+            // Eventos para el modal de login
+            document.getElementById('adminLoginBtn').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'flex';
+            });
+
+            document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+                localStorage.setItem(DB_KEYS.ADMIN_LOGGED_IN, 'false');
+                checkAdminSession();
+                loadFixture();
+                alert('Sesión cerrada correctamente');
+            });
+
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+                
+                if (username === '' || password === '') {
+                    document.getElementById('errorMessage').textContent = 'Por favor ingresa usuario y contraseña';
+                    return;
+                }
+                
+                // Verificar credenciales
+                if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    localStorage.setItem(DB_KEYS.ADMIN_LOGGED_IN, 'true');
+                    document.getElementById('loginModal').style.display = 'none';
+                    document.getElementById('errorMessage').textContent = '';
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                    checkAdminSession();
+                    loadFixture();
+                    alert('Inicio de sesión exitoso como administrador');
+                } else {
+                    document.getElementById('errorMessage').textContent = 'Usuario o contraseña incorrectos';
+                }
+            });
+
+            // Permitir login con Enter
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginBtn').click();
+                }
+            });
+
+            // Cerrar modales al hacer clic fuera de ellos
+            document.getElementById('loginModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+
+            // Eventos para el modal de sorteo
+            document.getElementById('closeSorteoModal').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres cerrar el sorteo? Se perderá el progreso actual.')) {
+                    document.getElementById('sorteoModal').style.display = 'none';
+                }
+            });
+            
+            document.getElementById('iniciarSorteoBtn').addEventListener('click', iniciarSorteo);
+            document.getElementById('reiniciarSorteoBtn').addEventListener('click', reiniciarSorteo);
+            document.getElementById('generarFixtureBtn').addEventListener('click', generarFixture);
+            document.getElementById('confirmarFixtureBtn').addEventListener('click', confirmarFixture);
+            
+            // Cerrar modal de sorteo al hacer clic fuera de él
+            document.getElementById('sorteoModal').addEventListener('click', function(e) {
+                if (e.target === this && confirm('¿Estás seguro de que quieres cerrar el sorteo? Se perderá el progreso actual.')) {
+                    this.style.display = 'none';
+                }
+            });
+
+            // Cerrar overlay del sorteo
+            document.getElementById('sorteoOverlay').addEventListener('click', function() {
+                // No cerrar automáticamente, solo si hay reveal activo
+                const activeReveal = document.querySelector('.team-reveal');
+                if (activeReveal) {
+                    cerrarReveal(activeReveal);
+                }
+            });
+        });
+
+        // Función global para cerrar reveal (necesaria para el onclick en HTML)
+        window.cerrarReveal = cerrarReveal;
+    </script>
+</body>
+</html>

@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reglamento | Torneo San Carlos</title>
+  <link
+   rel="stylesheet"
+   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="shortcut icon" type="image/jpg" href="./bal.png" />
+  <style>
+   :root {
+    --primary: #8e44ad;
+    --primary-dark: #6c3483;
+    --secondary: #3498db;
+    --dark: #1a1a2e;
+    --darker: #16213e;
+    --light: #e6e6e6;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+   }
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   }
+
+   body {
+    background-color: var(--dark);
+    color: var(--light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+   }
+
+   header {
+    background: linear-gradient(135deg, var(--darker), var(--primary-dark));
+    padding: 0.5rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 100;
+   }
+
+   .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+   }
+
+   .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+   }
+
+   .logo img {
+    height: 80px;
+    width: auto;
+   }
+
+   .logo-text h1 {
+    font-size: 1.5rem;
+    background: linear-gradient(to right, var(--light), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+   }
+
+   .logo-text p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+   }
+
+   nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+   }
+
+   nav a {
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+   }
+
+   nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+   }
+
+   .active {
+    background-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(142, 68, 173, 0.5);
+   }
+
+   .hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+   }
+
+   main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+   }
+
+   .reglamento-container {
+    background-color: var(--darker);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+   }
+
+   .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+    position: relative;
+    padding-bottom: 0.5rem;
+    text-align: center;
+   }
+
+   .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border-radius: 3px;
+   }
+
+   .reglamento-section {
+    margin-bottom: 2.5rem;
+   }
+
+   .reglamento-section h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+   }
+
+   .reglamento-section h2 i {
+    color: var(--secondary);
+   }
+
+   .regla-item {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--primary);
+    transition: all 0.3s ease;
+   }
+
+   .regla-item:hover {
+    transform: translateX(5px);
+    background-color: rgba(255, 255, 255, 0.08);
+   }
+
+   .regla-item h3 {
+    color: var(--light);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+   }
+
+   .regla-item h3 span {
+    background-color: var(--primary-dark);
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+   }
+
+   .regla-item p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+   }
+
+   .regla-item ul {
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+   }
+
+   .regla-item li {
+    margin-bottom: 0.3rem;
+    color: rgba(255, 255, 255, 0.7);
+   }
+
+   .regla-item li::marker {
+    color: var(--primary);
+   }
+
+   .highlight {
+    background-color: rgba(142, 68, 173, 0.2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    color: var(--light);
+   }
+
+   footer {
+    background-color: var(--darker);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+   }
+
+   .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+   }
+
+   .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+   }
+
+   .social-links a {
+    color: var(--light);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+   }
+
+   .social-links a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+   }
+
+   .copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+   }
+
+   /* Estilos mejorados para el navbar activo */
+   nav ul li a {
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, transform 0.3s ease;
+   }
+
+   nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+   }
+
+   nav ul li a:hover::after,
+   nav ul li a.active::after {
+    width: 70%;
+   }
+
+   nav ul li a.active {
+    color: white;
+    font-weight: 600;
+    background-color: transparent;
+    box-shadow: none;
+   }
+
+   nav ul li a.active:hover {
+    transform: none;
+    background-color: transparent;
+   }
+
+   /* Estilos para el botón admin cuando está activo */
+   nav ul li button.admin-nav-btn.active {
+    background-color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(142, 68, 173, 0.5);
+   }
+
+   /* Responsive Design */
+   @media (max-width: 768px) {
+    .header-content {
+     flex-direction: column;
+     text-align: center;
+     gap: 1rem;
+    }
+
+    nav ul {
+     flex-direction: column;
+     gap: 0.5rem;
+     display: none;
+    }
+
+    nav ul.show {
+     display: flex;
+    }
+
+    .hamburger {
+     display: block;
+    }
+
+    .section-title {
+     font-size: 1.5rem;
+    }
+
+    .reglamento-section h2 {
+     font-size: 1.2rem;
+    }
+
+    /* Estilos móviles para active */
+    nav ul li a.active {
+     background-color: var(--primary);
+     box-shadow: 0 2px 8px rgba(142, 68, 173, 0.5);
+    }
+
+    nav ul li a::after {
+     display: none;
+    }
+   }
+   /* Estilos para el login */
+   .login-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+   }
+
+   .login-form {
+    background-color: var(--darker);
+    padding: 2rem;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+   }
+
+   .login-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+   }
+
+   .form-group {
+    margin-bottom: 1.5rem;
+   }
+
+   .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--light);
+   }
+
+   .form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--light);
+   }
+
+   .form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+   }
+
+   .login-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+   }
+
+   .login-btn:hover {
+    background-color: var(--primary-dark);
+   }
+
+   .error-message {
+    color: var(--danger);
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+   }
+
+   /* Estilos para el modo administrador */
+   .admin-bar {
+    background-color: var(--primary-dark);
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+   }
+
+   .admin-bar p {
+    color: var(--light);
+    font-weight: bold;
+   }
+
+   .logout-btn {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    padding: 0.3rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+   }
+
+   .logout-btn:hover {
+    background-color: #c0392b;
+   }
+
+   .admin-nav-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-left: 0.5rem;
+   }
+
+   .admin-nav-btn:hover {
+    background-color: var(--primary-dark);
+   }
+
+   /* Estilos para el registro */
+   .register-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+   }
+
+   .register-form {
+    background-color: var(--darker);
+    padding: 2rem;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    max-height: 90vh;
+   }
+
+   .register-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+   }
+
+   .form-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+   }
+
+   .step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    position: relative;
+   }
+
+   .step.active {
+    background-color: var(--primary);
+   }
+
+   .step.completed {
+    background-color: var(--success);
+   }
+
+   .step::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 50px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%);
+   }
+
+   .step:last-child::after {
+    display: none;
+   }
+
+   .form-step {
+    display: none;
+   }
+
+   .form-step.active {
+    display: block;
+   }
+
+   .form-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+   }
+
+   .payment-info {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+   }
+
+   .payment-amount {
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: bold;
+    margin: 0.5rem 0;
+   }
+
+   .payment-note {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.5rem;
+   }
+
+   .credit-card {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+   }
+
+   .card-logo {
+    text-align: right;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+   }
+
+   .card-number {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-family: monospace;
+   }
+
+   .card-details {
+    display: flex;
+    justify-content: space-between;
+   }
+
+   .card-holder,
+   .card-expiry {
+    display: flex;
+    flex-direction: column;
+   }
+
+   .card-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.3rem;
+   }
+
+   .card-value {
+    font-size: 0.9rem;
+   }
+
+   .success-message {
+    text-align: center;
+    color: var(--success);
+    margin-top: 1rem;
+    font-weight: bold;
+   }
+
+   @media (max-width: 768px) {
+    .admin-nav-btn {
+     margin: 0.5rem 0;
+     width: 100%;
+    }
+
+    .register-form {
+     width: 90%;
+     padding: 1.5rem;
+    }
+
+    .step::after {
+     width: 20px;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <!-- Barra de administrador (oculta inicialmente) -->
+  <div class="admin-bar" id="adminBar" style="display: none">
+   <p>Modo Administrador</p>
+   <button class="logout-btn" id="logoutBtn">
+    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+   </button>
+  </div>
+
+  <!-- Modal de Login -->
+  <div class="login-container" id="loginContainer">
+   <div class="login-form">
+    <h2>Iniciar Sesión como Administrador</h2>
+    <div class="form-group">
+     <label for="username">Usuario</label>
+     <input type="text" id="username" placeholder="Ingresa tu usuario" />
+    </div>
+    <div class="form-group">
+     <label for="password">Contraseña</label>
+     <input type="password" id="password" placeholder="Ingresa tu contraseña" />
+    </div>
+    <button class="login-btn" id="loginBtn">Ingresar</button>
+    <p class="error-message" id="errorMessage"></p>
+    <p
+     style="
+      text-align: center;
+      margin-top: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+     "
+    >
+     ¿No tienes cuenta?
+     <a
+      href="#"
+      id="goToRegister"
+      style="color: var(--secondary); text-decoration: none"
+     >
+      Regístrate aquí
+     </a>
+    </p>
+   </div>
+  </div>
+
+  <!-- Modal de Registro -->
+  <div class="register-container" id="registerContainer">
+   <div class="register-form">
+    <h2>Registro de Administrador</h2>
+
+    <div class="form-steps">
+     <div class="step active" id="step1">1</div>
+     <div class="step" id="step2">2</div>
+     <div class="step" id="step3">3</div>
+    </div>
+
+    <!-- Paso 1: Información de cuenta -->
+    <div class="form-step active" id="formStep1">
+     <div class="payment-info">
+      <p>
+       Para registrarte como administrador, debes realizar un pago único de:
+      </p>
+      <div class="payment-amount">$100,000</div>
+      <p class="payment-note">
+       Este es un pago simulado, no se realizará ningún cargo real.
+      </p>
+     </div>
+
+     <div class="form-group">
+      <label for="regUsername">Nombre de usuario</label>
+      <input
+       type="text"
+       id="regUsername"
+       placeholder="Crea tu nombre de usuario"
+      />
+     </div>
+     <div class="form-group">
+      <label for="regEmail">Correo electrónico</label>
+      <input
+       type="email"
+       id="regEmail"
+       placeholder="Ingresa tu correo electrónico"
+      />
+     </div>
+     <div class="form-group">
+      <label for="regPassword">Contraseña</label>
+      <input
+       type="password"
+       id="regPassword"
+       placeholder="Crea una contraseña segura"
+      />
+     </div>
+     <div class="form-group">
+      <label for="regConfirmPassword">Confirmar contraseña</label>
+      <input
+       type="password"
+       id="regConfirmPassword"
+       placeholder="Repite tu contraseña"
+      />
+     </div>
+
+     <div class="form-navigation">
+      <button class="login-btn" id="nextToStep2">Siguiente</button>
+     </div>
+    </div>
+
+    <!-- Paso 2: Información de pago -->
+    <div class="form-step" id="formStep2">
+     <div class="credit-card">
+      <div class="card-logo">
+       <i class="fab fa-cc-visa"></i>
+      </div>
+      <div class="card-number">
+       <input
+        type="text"
+        id="cardNumber"
+        placeholder="1234 5678 9012 3456"
+        maxlength="19"
+        style="
+         background: transparent;
+         border: none;
+         color: white;
+         width: 100%;
+         font-size: 1.2rem;
+         letter-spacing: 2px;
+         font-family: monospace;
+        "
+       />
+      </div>
+      <div class="card-details">
+       <div class="card-holder">
+        <div class="card-label">TITULAR</div>
+        <input
+         type="text"
+         id="cardHolder"
+         placeholder="JUAN PEREZ"
+         style="
+          background: transparent;
+          border: none;
+          color: white;
+          width: 100%;
+          font-size: 0.9rem;
+          text-transform: uppercase;
+         "
+        />
+       </div>
+       <div class="card-expiry">
+        <div class="card-label">EXPIRA</div>
+        <input
+         type="text"
+         id="cardExpiry"
+         placeholder="MM/AA"
+         maxlength="5"
+         style="
+          background: transparent;
+          border: none;
+          color: white;
+          width: 100%;
+          font-size: 0.9rem;
+         "
+        />
+       </div>
+       <div class="card-cvv">
+        <div class="card-label">CVV</div>
+        <input
+         type="text"
+         id="cardCvv"
+         placeholder="123"
+         maxlength="3"
+         style="
+          background: transparent;
+          border: none;
+          color: white;
+          width: 100%;
+          font-size: 0.9rem;
+         "
+        />
+       </div>
+      </div>
+     </div>
+
+     <div class="form-navigation">
+      <button
+       class="login-btn"
+       style="background-color: var(--dark)"
+       id="backToStep1"
+      >
+       Atrás
+      </button>
+      <button class="login-btn" id="nextToStep3">Siguiente</button>
+     </div>
+    </div>
+
+    <!-- Paso 3: Confirmación -->
+    <div class="form-step" id="formStep3">
+     <div class="payment-info">
+      <h3>Resumen de tu registro</h3>
+     </div>
+
+     <div class="form-group">
+      <label>Usuario:</label>
+      <div
+       id="summaryUsername"
+       style="
+        padding: 0.5rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+       "
+      ></div>
+     </div>
+     <div class="form-group">
+      <label>Correo electrónico:</label>
+      <div
+       id="summaryEmail"
+       style="
+        padding: 0.5rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+       "
+      ></div>
+     </div>
+     <div class="form-group">
+      <label>Monto a pagar:</label>
+      <div
+       style="
+        padding: 0.5rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        color: var(--primary);
+        font-weight: bold;
+       "
+      >
+       $100,000
+      </div>
+     </div>
+
+     <div class="form-navigation">
+      <button
+       class="login-btn"
+       style="background-color: var(--dark)"
+       id="backToStep2"
+      >
+       Atrás
+      </button>
+      <button class="login-btn" id="completeRegistration">
+       Completar Registro
+      </button>
+     </div>
+    </div>
+
+    <p class="error-message" id="registerErrorMessage"></p>
+    <p class="success-message" id="registerSuccessMessage"></p>
+
+    <p
+     style="
+      text-align: center;
+      margin-top: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+     "
+    >
+     ¿Ya tienes cuenta?
+     <a
+      href="#"
+      id="goToLogin"
+      style="color: var(--secondary); text-decoration: none"
+     >
+      Inicia sesión aquí
+     </a>
+    </p>
+   </div>
+  </div>
+
+  <header>
+   <div class="header-content">
+    <div class="logo">
+     <img
+      src="./imagen_2025-04-18_202511682-removebg-preview.png"
+      alt="Logo Torneo San Carlos"
+     />
+     <div class="logo-text">
+      <h1>Torneo San Carlos</h1>
+      <p>Campeonato de Microfútbol 2025</p>
+     </div>
+    </div>
+    <nav>
+     <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+     </div>
+     <ul id="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="reglamento.html" class="active">Reglamento</a></li>
+      <li><a href="fixture.html">Fixture</a></li>
+      <li><a href="resultados.html">Resultados</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li>
+       <button class="admin-nav-btn" id="adminLoginBtn">
+        <i class="fas fa-user-shield"></i> Admin
+       </button>
+      </li>
+      <li>
+       <button
+        class="admin-nav-btn"
+        id="adminRegisterBtn"
+        style="background-color: var(--success)"
+       >
+        <i class="fas fa-user-plus"></i> Registrarse
+       </button>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+
+  <main>
+   <div class="reglamento-container">
+    <h1 class="section-title">Reglamento del Torneo</h1>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-futbol"></i> Disposiciones Generales</h2>
+
+     <div class="regla-item">
+      <h3><span>1</span> Objetivo del Torneo</h3>
+      <p>
+       El Torneo San Carlos de Microfútbol tiene como objetivo fomentar la
+       práctica deportiva, la sana competencia y la camaradería entre los
+       participantes.
+      </p>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>2</span> Participantes</h3>
+      <p>Cada equipo deberá estar conformado por:</p>
+      <ul>
+       <li>
+        <span class="highlight">5 jugadores titulares</span> (4 jugadores de
+        campo + 1 portero)
+       </li>
+       <li><span class="highlight">2 jugadores suplentes</span> como máximo</li>
+       <li>1 capitán designado</li>
+      </ul>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>3</span> Uniformes</h3>
+      <p>
+       Todos los equipos deben presentarse con uniforme completo del mismo color
+       (camiseta, short y medias). El portero debe usar indumentaria que lo
+       distinga claramente.
+      </p>
+     </div>
+    </div>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-clock"></i> Duración y Estructura</h2>
+
+     <div class="regla-item">
+      <h3><span>4</span> Tiempo de Juego</h3>
+      <p>
+       Los partidos se jugarán a
+       <span class="highlight">2 tiempos de 15 minutos</span> cada uno, con un
+       descanso de 5 minutos entre tiempos.
+      </p>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>5</span> Fases del Torneo</h3>
+      <p>El torneo constará de:</p>
+      <ul>
+       <li>
+        <span class="highlight">Fase de grupos</span>: Todos contra todos en
+        cada grupo
+       </li>
+       <li>
+        <span class="highlight">Fase eliminatoria</span>: Cuartos de final,
+        semifinales y final
+       </li>
+      </ul>
+     </div>
+    </div>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-whistle"></i> Reglas de Juego</h2>
+
+     <div class="regla-item">
+      <h3><span>6</span> Saques y Tiros</h3>
+      <ul>
+       <li>Saques de banda: con las manos</li>
+       <li>Saques de esquina: con el pie</li>
+       <li>No hay fuera de juego</li>
+       <li>Los tiros libres son directos</li>
+      </ul>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>7</span> Portero</h3>
+      <p>
+       El portero
+       <span class="highlight">no puede sacar con la mano</span> después de
+       recibir pase con el pie de un compañero. Debe poner el balón en juego con
+       el pie.
+      </p>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>8</span> Tarjetas y Sanciones</h3>
+      <ul>
+       <li><span class="highlight">Amarilla</span>: Amonestación</li>
+       <li><span class="highlight">2 amarillas</span> = 1 roja (expulsión)</li>
+       <li>
+        <span class="highlight">Roja directa</span>: Expulsión inmediata y
+        suspensión para el siguiente partido
+       </li>
+      </ul>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>9</span> Acumulación de Faltas</h3>
+      <p>
+       A partir de la <span class="highlight">5ta falta</span> por equipo en un
+       mismo tiempo, todas las faltas serán penales indirectos desde el punto
+       penal.
+      </p>
+     </div>
+    </div>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-trophy"></i> Puntuación y Clasificación</h2>
+
+     <div class="regla-item">
+      <h3><span>10</span> Sistema de Puntos</h3>
+      <ul>
+       <li>Victoria: <span class="highlight">3 puntos</span></li>
+       <li>Empate: <span class="highlight">1 punto</span></li>
+       <li>Derrota: <span class="highlight">0 puntos</span></li>
+      </ul>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>11</span> Desempates</h3>
+      <p>En caso de empate en puntos, el orden se determinará por:</p>
+      <ol>
+       <li>Diferencia de goles</li>
+       <li>Goles a favor</li>
+       <li>Resultado del partido entre los equipos empatados</li>
+       <li>Sorteo</li>
+      </ol>
+     </div>
+    </div>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-exclamation-triangle"></i> Sanciones y Disciplina</h2>
+
+     <div class="regla-item">
+      <h3><span>12</span> Conducta</h3>
+      <p>
+       Se sancionará con
+       <span class="highlight">amonestación o expulsión</span> cualquier acto de
+       violencia física o verbal, así como el juego brusco o antideportivo.
+      </p>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>13</span> Retrasos</h3>
+      <p>
+       Los equipos que no se presenten con
+       <span class="highlight">10 minutos de retraso</span> perderán el partido
+       por walkover con marcador de 3-0.
+      </p>
+     </div>
+    </div>
+
+    <div class="reglamento-section">
+     <h2><i class="fas fa-question-circle"></i> Disposiciones Finales</h2>
+
+     <div class="regla-item">
+      <h3><span>14</span> Interpretación</h3>
+      <p>
+       Cualquier situación no prevista en este reglamento será resuelta por el
+       comité organizador del torneo.
+      </p>
+     </div>
+
+     <div class="regla-item">
+      <h3><span>15</span> Modificaciones</h3>
+      <p>
+       El comité organizador se reserva el derecho de modificar este reglamento,
+       comunicando los cambios con antelación a los equipos participantes.
+      </p>
+     </div>
+    </div>
+   </div>
+  </main>
+
+  <footer>
+   <div class="footer-content">
+    <div class="social-links">
+     <a href="#"><i class="fab fa-facebook"></i></a>
+     <a href="#"><i class="fab fa-instagram"></i></a>
+     <a href="#"><i class="fab fa-twitter"></i></a>
+     <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p class="copyright">
+     © 2025 Torneo San Carlos de Microfútbol. Todos los derechos reservados.
+    </p>
+   </div>
+  </footer>
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+    // Menu hamburguesa
+    const hamburger = document.getElementById('hamburger')
+    const navMenu = document.getElementById('nav-menu')
+
+    hamburger.addEventListener('click', function () {
+     navMenu.classList.toggle('show')
+    })
+
+    // Detectar página actual y marcar enlace activo
+    const currentPage =
+     window.location.pathname.split('/').pop() || 'index.html'
+    const navLinks = document.querySelectorAll('nav ul li a')
+
+    navLinks.forEach((link) => {
+     const linkPage = link.getAttribute('href')
+     if (currentPage === linkPage) {
+      link.classList.add('active')
+     } else {
+      link.classList.remove('active')
+     }
+
+     // Manejar caso especial de index.html cuando la URL es /
+     if (currentPage === '/' && linkPage === 'index.html') {
+      link.classList.add('active')
+     }
+    })
+
+    // Efecto de scroll suave para los enlaces
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+     anchor.addEventListener('click', function (e) {
+      e.preventDefault()
+
+      const targetId = this.getAttribute('href')
+      if (targetId === '#') return
+
+      const targetElement = document.querySelector(targetId)
+      if (targetElement) {
+       targetElement.scrollIntoView({
+        behavior: 'smooth',
+       })
+      }
+     })
+    })
+   })
+   // Credenciales de administrador
+   const ADMIN_CREDENTIALS = {
+    username: 'admin',
+    password: 'torneo2025',
+   }
+
+   // Elementos del login
+   const loginContainer = document.getElementById('loginContainer')
+   const adminLoginBtn = document.getElementById('adminLoginBtn')
+   const loginBtn = document.getElementById('loginBtn')
+   const usernameInput = document.getElementById('username')
+   const passwordInput = document.getElementById('password')
+   const errorMessage = document.getElementById('errorMessage')
+
+   // Elementos del registro
+   const registerContainer = document.getElementById('registerContainer')
+   const adminRegisterBtn = document.getElementById('adminRegisterBtn')
+   const goToRegister = document.getElementById('goToRegister')
+   const goToLogin = document.getElementById('goToLogin')
+   const nextToStep2 = document.getElementById('nextToStep2')
+   const nextToStep3 = document.getElementById('nextToStep3')
+   const backToStep1 = document.getElementById('backToStep1')
+   const backToStep2 = document.getElementById('backToStep2')
+   const completeRegistration = document.getElementById('completeRegistration')
+   const registerErrorMessage = document.getElementById('registerErrorMessage')
+   const registerSuccessMessage = document.getElementById(
+    'registerSuccessMessage'
+   )
+   const step1 = document.getElementById('step1')
+   const step2 = document.getElementById('step2')
+   const step3 = document.getElementById('step3')
+   const formStep1 = document.getElementById('formStep1')
+   const formStep2 = document.getElementById('formStep2')
+   const formStep3 = document.getElementById('formStep3')
+   const summaryUsername = document.getElementById('summaryUsername')
+   const summaryEmail = document.getElementById('summaryEmail')
+
+   // Elementos del modo administrador
+   const adminBar = document.getElementById('adminBar')
+   const logoutBtn = document.getElementById('logoutBtn')
+
+   // Verificar sesión al cargar la página
+   checkAdminSession()
+
+   // Evento para el botón de login
+   adminLoginBtn.addEventListener('click', function () {
+    loginContainer.style.display = 'flex'
+    registerContainer.style.display = 'none'
+   })
+
+   // Evento para el botón de registro
+   adminRegisterBtn.addEventListener('click', function () {
+    registerContainer.style.display = 'flex'
+    loginContainer.style.display = 'none'
+    resetRegistrationForm()
+   })
+
+   // Navegación entre formularios
+   goToRegister.addEventListener('click', function (e) {
+    e.preventDefault()
+    loginContainer.style.display = 'none'
+    registerContainer.style.display = 'flex'
+    resetRegistrationForm()
+   })
+
+   goToLogin.addEventListener('click', function (e) {
+    e.preventDefault()
+    registerContainer.style.display = 'none'
+    loginContainer.style.display = 'flex'
+   })
+
+   // Navegación entre pasos del registro
+   nextToStep2.addEventListener('click', function () {
+    const username = document.getElementById('regUsername').value.trim()
+    const email = document.getElementById('regEmail').value.trim()
+    const password = document.getElementById('regPassword').value
+    const confirmPassword = document.getElementById('regConfirmPassword').value
+
+    if (
+     username === '' ||
+     email === '' ||
+     password === '' ||
+     confirmPassword === ''
+    ) {
+     registerErrorMessage.textContent = 'Todos los campos son obligatorios'
+     return
+    }
+
+    if (password !== confirmPassword) {
+     registerErrorMessage.textContent = 'Las contraseñas no coinciden'
+     return
+    }
+
+    if (password.length < 6) {
+     registerErrorMessage.textContent =
+      'La contraseña debe tener al menos 6 caracteres'
+     return
+    }
+
+    registerErrorMessage.textContent = ''
+    step1.classList.remove('active')
+    step1.classList.add('completed')
+    step2.classList.add('active')
+    formStep1.classList.remove('active')
+    formStep2.classList.add('active')
+   })
+
+   nextToStep3.addEventListener('click', function () {
+    const cardNumber = document.getElementById('cardNumber').value.trim()
+    const cardHolder = document.getElementById('cardHolder').value.trim()
+    const cardExpiry = document.getElementById('cardExpiry').value.trim()
+    const cardCvv = document.getElementById('cardCvv').value.trim()
+
+    if (
+     cardNumber === '' ||
+     cardHolder === '' ||
+     cardExpiry === '' ||
+     cardCvv === ''
+    ) {
+     registerErrorMessage.textContent =
+      'Todos los campos de tarjeta son obligatorios'
+     return
+    }
+
+    if (cardNumber.replace(/\s/g, '').length !== 16) {
+     registerErrorMessage.textContent =
+      'El número de tarjeta debe tener 16 dígitos'
+     return
+    }
+
+    if (cardCvv.length !== 3) {
+     registerErrorMessage.textContent = 'El CVV debe tener 3 dígitos'
+     return
+    }
+
+    registerErrorMessage.textContent = ''
+    step2.classList.remove('active')
+    step2.classList.add('completed')
+    step3.classList.add('active')
+    formStep2.classList.remove('active')
+    formStep3.classList.add('active')
+
+    // Llenar resumen
+    summaryUsername.textContent = document.getElementById('regUsername').value
+    summaryEmail.textContent = document.getElementById('regEmail').value
+   })
+
+   backToStep1.addEventListener('click', function () {
+    step2.classList.remove('active')
+    step1.classList.add('active')
+    step1.classList.remove('completed')
+    formStep2.classList.remove('active')
+    formStep1.classList.add('active')
+   })
+
+   backToStep2.addEventListener('click', function () {
+    step3.classList.remove('active')
+    step2.classList.add('active')
+    step2.classList.remove('completed')
+    formStep3.classList.remove('active')
+    formStep2.classList.add('active')
+   })
+
+   completeRegistration.addEventListener('click', function () {
+    const username = document.getElementById('regUsername').value.trim()
+    const email = document.getElementById('regEmail').value.trim()
+    const password = document.getElementById('regPassword').value
+
+    // Guardar la nueva cuenta (en un caso real, esto se enviaría a un servidor)
+    const newAdmin = {
+     username: username,
+     password: password,
+     email: email,
+     registeredAt: new Date().toISOString(),
+    }
+
+    // Guardar en localStorage
+    let admins = JSON.parse(localStorage.getItem('adminAccounts') || '[]')
+    admins.push(newAdmin)
+    localStorage.setItem('adminAccounts', JSON.stringify(admins))
+
+    registerSuccessMessage.textContent =
+     '¡Registro completado con éxito! Ahora puedes iniciar sesión.'
+
+    // Limpiar formulario después de 2 segundos y volver al login
+    setTimeout(function () {
+     registerContainer.style.display = 'none'
+     resetRegistrationForm()
+     registerSuccessMessage.textContent = ''
+    }, 2000)
+   })
+
+   // Función para resetear el formulario de registro
+   function resetRegistrationForm() {
+    document.getElementById('regUsername').value = ''
+    document.getElementById('regEmail').value = ''
+    document.getElementById('regPassword').value = ''
+    document.getElementById('regConfirmPassword').value = ''
+    document.getElementById('cardNumber').value = ''
+    document.getElementById('cardHolder').value = ''
+    document.getElementById('cardExpiry').value = ''
+    document.getElementById('cardCvv').value = ''
+    registerErrorMessage.textContent = ''
+
+    step1.classList.add('active')
+    step1.classList.remove('completed')
+    step2.classList.remove('active')
+    step2.classList.remove('completed')
+    step3.classList.remove('active')
+
+    formStep1.classList.add('active')
+    formStep2.classList.remove('active')
+    formStep3.classList.remove('active')
+   }
+
+   loginBtn.addEventListener('click', function () {
+    const username = usernameInput.value.trim()
+    const password = passwordInput.value.trim()
+
+    if (username === '' || password === '') {
+     errorMessage.textContent = 'Por favor ingresa usuario y contraseña'
+     return
+    }
+
+    // Verificar credenciales predeterminadas
+    if (
+     username === ADMIN_CREDENTIALS.username &&
+     password === ADMIN_CREDENTIALS.password
+    ) {
+     // Credenciales correctas
+     localStorage.setItem('adminLoggedIn', 'true')
+     localStorage.setItem('adminUsername', username)
+     loginContainer.style.display = 'none'
+     adminBar.style.display = 'flex'
+     errorMessage.textContent = ''
+     return
+    }
+
+    // Verificar cuentas registradas
+    const admins = JSON.parse(localStorage.getItem('adminAccounts') || '[]')
+    const foundAdmin = admins.find(
+     (admin) => admin.username === username && admin.password === password
+    )
+
+    if (foundAdmin) {
+     localStorage.setItem('adminLoggedIn', 'true')
+     localStorage.setItem('adminUsername', username)
+     loginContainer.style.display = 'none'
+     adminBar.style.display = 'flex'
+     errorMessage.textContent = ''
+    } else {
+     errorMessage.textContent = 'Usuario o contraseña incorrectos'
+    }
+   })
+
+   // Evento para el botón de logout
+   logoutBtn.addEventListener('click', function () {
+    localStorage.removeItem('adminLoggedIn')
+    localStorage.removeItem('adminUsername')
+    adminBar.style.display = 'none'
+   })
+
+   // Función para verificar sesión de administrador
+   function checkAdminSession() {
+    const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true'
+    if (isLoggedIn) {
+     adminBar.style.display = 'flex'
+    } else {
+     adminBar.style.display = 'none'
+    }
+   }
+
+   // Formatear número de tarjeta
+   document
+    .getElementById('cardNumber')
+    .addEventListener('input', function (e) {
+     let value = e.target.value.replace(/\D/g, '')
+     if (value.length > 16) value = value.slice(0, 16)
+
+     // Formatear con espacios cada 4 dígitos
+     let formattedValue = ''
+     for (let i = 0; i < value.length; i++) {
+      if (i > 0 && i % 4 === 0) formattedValue += ' '
+      formattedValue += value[i]
+     }
+
+     e.target.value = formattedValue
+    })
+
+   // Formatear fecha de expiración
+   document
+    .getElementById('cardExpiry')
+    .addEventListener('input', function (e) {
+     let value = e.target.value.replace(/\D/g, '')
+     if (value.length > 4) value = value.slice(0, 4)
+
+     if (value.length > 2) {
+      e.target.value = value.slice(0, 2) + '/' + value.slice(2)
+     } else {
+      e.target.value = value
+     }
+    })
+  </script>
+ </body>
+</html>

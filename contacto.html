@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | Torneo San Carlos</title>
+  <link
+   rel="stylesheet"
+   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="shortcut icon" type="image/jpg" href="./bal.png" />
+  <style>
+   :root {
+    --primary: #8e44ad;
+    --primary-dark: #6c3483;
+    --secondary: #3498db;
+    --dark: #1a1a2e;
+    --darker: #16213e;
+    --light: #e6e6e6;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+   }
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   }
+
+   body {
+    background-color: var(--dark);
+    color: var(--light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+   }
+
+   header {
+    background: linear-gradient(135deg, var(--darker), var(--primary-dark));
+    padding: 0.5rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 100;
+   }
+
+   .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+   }
+
+   .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+   }
+
+   .logo img {
+    height: 80px;
+    width: auto;
+   }
+
+   .logo-text h1 {
+    font-size: 1.5rem;
+    background: linear-gradient(to right, var(--light), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+   }
+
+   .logo-text p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+   }
+
+   nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+   }
+
+   nav a {
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+   }
+
+   nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+   }
+
+   .active {
+    background-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(142, 68, 173, 0.5);
+   }
+
+   .hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+   }
+
+   main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+   }
+
+   .contacto-container {
+    background-color: var(--darker);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+   }
+
+   .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+    position: relative;
+    padding-bottom: 0.5rem;
+   }
+
+   .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border-radius: 3px;
+   }
+
+   .form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+   }
+
+   .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+   }
+
+   .form-group label {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+   }
+
+   .form-control {
+    padding: 0.8rem 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: var(--light);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+   }
+
+   .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.3);
+   }
+
+   textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+   }
+
+   .btn {
+    padding: 0.8rem 1.8rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+   }
+
+   .btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(142, 68, 173, 0.6);
+   }
+
+   .info-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+   }
+
+   .contacto-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    transition: all 0.3s ease;
+   }
+
+   .contacto-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.08);
+   }
+
+   .contacto-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+   }
+
+   .contacto-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(142, 68, 173, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+   }
+
+   .contacto-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--light);
+   }
+
+   .contacto-content {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+   }
+
+   .contacto-content a {
+    color: var(--secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+   }
+
+   .contacto-content a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+   }
+
+   .mapa-container {
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+   }
+
+   .mapa-container iframe {
+    width: 100%;
+    height: 250px;
+    border: none;
+   }
+
+   .horario-atencion {
+    margin-top: 1rem;
+   }
+
+   .horario-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+   }
+
+   .horario-item:last-child {
+    border-bottom: none;
+   }
+
+   .horario-dias {
+    font-weight: 500;
+   }
+
+   .horario-horas {
+    color: var(--primary);
+   }
+
+   .social-contacto {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+   }
+
+   .social-contacto a {
+    color: var(--light);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+   }
+
+   .social-contacto a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+   }
+
+   footer {
+    background-color: var(--darker);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+   }
+
+   .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+   }
+
+   .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+   }
+
+   .social-links a {
+    color: var(--light);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+   }
+
+   .social-links a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+   }
+
+   .copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+   }
+
+   /* Responsive Design */
+   @media (max-width: 992px) {
+    .contacto-container {
+     grid-template-columns: 1fr;
+    }
+   }
+
+   @media (max-width: 768px) {
+    .header-content {
+     flex-direction: column;
+     text-align: center;
+     gap: 1rem;
+    }
+
+    nav ul {
+     flex-direction: column;
+     gap: 0.5rem;
+     display: none;
+    }
+
+    nav ul.show {
+     display: flex;
+    }
+
+    .hamburger {
+     display: block;
+    }
+
+    .section-title {
+     font-size: 1.5rem;
+     text-align: center;
+    }
+
+    .section-title::after {
+     left: 50%;
+     transform: translateX(-50%);
+    }
+
+    .btn {
+     align-self: stretch;
+     text-align: center;
+    }
+   }
+
+   /* Animaciones */
+   @keyframes fadeIn {
+    from {
+     opacity: 0;
+     transform: translateY(20px);
+    }
+    to {
+     opacity: 1;
+     transform: translateY(0);
+    }
+   }
+
+   .fade-in {
+    animation: fadeIn 0.6s ease forwards;
+   }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="header-content">
+    <div class="logo">
+     <img
+      src="./imagen_2025-04-18_202511682-removebg-preview.png"
+      alt="Logo Torneo San Carlos"
+     />
+     <div class="logo-text">
+      <h1>Torneo San Carlos</h1>
+      <p>Campeonato de Microfútbol 2025</p>
+     </div>
+    </div>
+    <nav>
+     <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+     </div>
+     <ul id="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="reglamento.html">Reglamento</a></li>
+      <li><a href="fixture3.html">Fixture</a></li>
+      <li><a href="resultados.html">Resultados</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+
+  <main>
+   <div class="contacto-container">
+    <div class="form-contacto fade-in">
+     <h2 class="section-title">Contáctanos</h2>
+     <form id="contacto-form">
+      <div class="form-group">
+       <label for="nombre">Nombre completo</label>
+       <input type="text" id="nombre" class="form-control" required />
+      </div>
+      <div class="form-group">
+       <label for="email">Correo electrónico</label>
+       <input type="email" id="email" class="form-control" required />
+      </div>
+      <div class="form-group">
+       <label for="asunto">Asunto</label>
+       <input type="text" id="asunto" class="form-control" required />
+      </div>
+      <div class="form-group">
+       <label for="mensaje">Mensaje</label>
+       <textarea id="mensaje" class="form-control" required></textarea>
+      </div>
+      <button type="submit" class="btn">Enviar Mensaje</button>
+     </form>
+    </div>
+
+    <div class="info-contacto fade-in">
+     <h2 class="section-title">Información de Contacto</h2>
+
+     <div class="contacto-card">
+      <div class="contacto-header">
+       <div class="contacto-icon">
+        <i class="fas fa-map-marker-alt"></i>
+       </div>
+       <h3 class="contacto-title">Dirección</h3>
+      </div>
+      <div class="contacto-content">
+       Cancha San Carlos<br />
+       Cl. 1nb #17a-27,<br />
+       Piedecuesta, Santander
+      </div>
+      <div class="mapa-container">
+       <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.0641270910933!2d-73.05532460236422!3d7.0017310822826895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e68470590f15b8f%3A0x7869858cb00e57a5!2sCancha%20de%20tierra%20de%20San%20Carlos!5e0!3m2!1ses!2sco!4v1745035204872!5m2!1ses!2sco"
+        width="600"
+        height="450"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+       ></iframe>
+      </div>
+     </div>
+
+     <div class="contacto-card">
+      <div class="contacto-header">
+       <div class="contacto-icon">
+        <i class="fas fa-phone-alt"></i>
+       </div>
+       <h3 class="contacto-title">Teléfonos</h3>
+      </div>
+      <div class="contacto-content">
+       <p><strong>Coordinador del Torneo:</strong> +57 312 5789476</p>
+       <p><strong>Información General:</strong> +57 312 5789476</p>
+       <p><strong>Emergencias:</strong> +57 312 5789476</p>
+      </div>
+     </div>
+
+     <div class="contacto-card">
+      <div class="contacto-header">
+       <div class="contacto-icon">
+        <i class="fas fa-envelope"></i>
+       </div>
+       <h3 class="contacto-title">Correo Electrónico</h3>
+      </div>
+      <div class="contacto-content">
+       <p>
+        <a href="mailto:info@torneosancarlos.com">info@torneosancarlos.com</a>
+       </p>
+       <p>
+        <a href="mailto:inscripciones@torneosancarlos.com"
+         >inscripciones@torneosancarlos.com</a
+        >
+       </p>
+      </div>
+     </div>
+
+     <div class="contacto-card">
+      <div class="contacto-header">
+       <div class="contacto-icon">
+        <i class="fas fa-clock"></i>
+       </div>
+       <h3 class="contacto-title">Horario de Atención</h3>
+      </div>
+      <div class="contacto-content">
+       <div class="horario-atencion">
+        <div class="horario-item">
+         <span class="horario-dias">Lunes - Viernes</span>
+         <span class="horario-horas">8:00 AM - 6:00 PM</span>
+        </div>
+        <div class="horario-item">
+         <span class="horario-dias">Sábados</span>
+         <span class="horario-horas">9:00 AM - 2:00 PM</span>
+        </div>
+        <div class="horario-item">
+         <span class="horario-dias">Domingos</span>
+         <span class="horario-horas">Cerrado</span>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <div class="contacto-card">
+      <div class="contacto-header">
+       <div class="contacto-icon">
+        <i class="fas fa-share-alt"></i>
+       </div>
+       <h3 class="contacto-title">Redes Sociales</h3>
+      </div>
+      <div class="contacto-content">
+       <p>
+        Síguenos en nuestras redes sociales para estar al tanto de todas las
+        novedades del torneo.
+       </p>
+       <div class="social-contacto">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+
+  <footer>
+   <div class="footer-content">
+    <div class="social-links">
+     <a href="#"><i class="fab fa-facebook"></i></a>
+     <a href="#"><i class="fab fa-instagram"></i></a>
+     <a href="#"><i class="fab fa-twitter"></i></a>
+     <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p class="copyright">
+     © 2025 Torneo San Carlos de Microfútbol. Todos los derechos reservados.
+    </p>
+   </div>
+  </footer>
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+    // Menu hamburguesa
+    const hamburger = document.getElementById('hamburger')
+    const navMenu = document.getElementById('nav-menu')
+
+    hamburger.addEventListener('click', function () {
+     navMenu.classList.toggle('show')
+    })
+
+    // Manejar el formulario de contacto
+    const contactoForm = document.getElementById('contacto-form')
+    contactoForm.addEventListener('submit', function (e) {
+     e.preventDefault()
+
+     // Obtener valores del formulario
+     const nombre = document.getElementById('nombre').value
+     const email = document.getElementById('email').value
+     const asunto = document.getElementById('asunto').value
+     const mensaje = document.getElementById('mensaje').value
+
+     // Validación básica
+     if (!nombre || !email || !asunto || !mensaje) {
+      alert('Por favor complete todos los campos del formulario')
+      return
+     }
+
+     // Simular envío del formulario
+     console.log('Formulario enviado:', { nombre, email, asunto, mensaje })
+
+     // Mostrar mensaje de éxito
+     alert(
+      '¡Gracias por contactarnos! Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.'
+     )
+
+     // Resetear formulario
+     contactoForm.reset()
+    })
+
+    // Efecto de scroll suave para los enlaces
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+     anchor.addEventListener('click', function (e) {
+      e.preventDefault()
+
+      const targetId = this.getAttribute('href')
+      if (targetId === '#') return
+
+      const targetElement = document.querySelector(targetId)
+      if (targetElement) {
+       targetElement.scrollIntoView({
+        behavior: 'smooth',
+       })
+      }
+     })
+    })
+   })
+  </script>
+ </body>
+</html>

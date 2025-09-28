@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo San Carlos | Microfútbol</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" type="image/jpg" href="./bal.png">
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --primary-dark: #6c3483;
+            --secondary: #3498db;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #e6e6e6;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--darker), var(--primary-dark));
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 150px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .active {
+            background-color: #16213e;
+            box-shadow: 0 2px 8px #16213e;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+             url('https://images.unsplash.com/photo-1543357480-c60d400e2ef9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(142, 68, 173, 0.3),
+                rgba(52, 152, 219, 0.3)
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.6);
+        }
+
+        .container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-section,
+        .teams-section,
+        .field-section {
+            flex: 1;
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.3);
+        }
+
+        .player-list {
+            margin-top: 1rem;
+        }
+
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .player-item input {
+            flex: 1;
+        }
+
+        .player-number {
+            width: 60px;
+            padding: 0.8rem 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        .player-position {
+            width: 120px;
+            padding: 0.8rem 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        .add-player {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .add-player:hover {
+            color: var(--primary);
+        }
+
+        .team-card {
+            background: linear-gradient(
+                135deg,
+                rgba(46, 49, 146, 0.2),
+                rgba(27, 20, 100, 0.2)
+            );
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-name span {
+            background-color: var(--primary-dark);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .team-members {
+            margin-bottom: 1rem;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-member:last-child {
+            border-bottom: none;
+        }
+
+        .team-member i {
+            margin-right: 0.8rem;
+            color: var(--primary);
+        }
+
+        .position-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+            background-color: var(--primary-dark);
+        }
+
+        .position-gk {
+            background-color: #e74c3c;
+        }
+
+        .position-def {
+            background-color: #f39c12;
+        }
+
+        .position-mid {
+            background-color: #2ecc71;
+        }
+
+        .position-del {
+            background-color: #3498db;
+        }
+
+        .substitute {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .substitute i {
+            color: var(--secondary);
+        }
+
+        .delete-team {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            float: right;
+        }
+
+        .delete-team:hover {
+            background-color: #c0392b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+        }
+
+        footer {
+            background-color: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .player-position {
+                width: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .player-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+
+            .player-position {
+                width: 100%;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Estilos para el login */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-form {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .error-message {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para el modo administrador */
+        .admin-bar {
+            background-color: var(--primary-dark);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-bar p {
+            color: var(--light);
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .admin-nav-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .admin-nav-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Estilos para la cancha didáctica */
+        .field-container {
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .field-type-selector {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .field-type-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--darker);
+            color: var(--light);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .field-type-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .field-type-btn:hover:not(.active) {
+            background-color: rgba(142, 68, 173, 0.2);
+        }
+
+        .field {
+            width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .field-micro {
+            background-image: url('https://i.postimg.cc/L51kqF3D/Whats-App-Image-2025-08-18-at-2-59-24-PM.jpg');
+        }
+
+        .field-synthetic {
+            background-image: url('https://i.postimg.cc/bNqdSjgv/Whats-App-Image-2025-08-18-at-3-03-15-PM.jpg');
+        }
+
+        .field-fut11 {
+            background-image: url('https://i.postimg.cc/5Nx4sqZ9/Whats-App-Image-2025-08-18-at-3-09-40-PM.jpg');
+        }
+
+        /* Estilos para jugadores en la cancha - MEJORADO */
+        .player-container {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: move;
+            user-select: none;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+
+        .player-container:hover {
+            transform: scale(1.1);
+        }
+
+        .player-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-circle.gk {
+            background-color: #1b1a19 !important;
+        }
+
+        .player-name {
+            margin-top: 5px;
+            font-size: 11px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2px 5px;
+            border-radius: 3px;
+            max-width: 80px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* Tarjeta flotante para reserva de cancha */
+        .reservation-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+        }
+
+        .reservation-card h2 {
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            text-align: center;
+        }
+
+        .close-reservation {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .reservation-btn {
+            margin-top: 1rem;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .reservation-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: none;
+        }
+
+        /* Tabs para sección de cancha */
+        .tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Jugadores registrados para arrastrar - MEJORADO */
+        .registered-players {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            min-height: 100px;
+        }
+
+        .team-players-container {
+            width: 100%;
+            margin-bottom: 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 0.8rem;
+        }
+
+        .team-players-title {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--light);
+            font-weight: 600;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .registered-player {
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: grab;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .registered-player:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .registered-player i {
+            color: var(--light);
+            font-size: 0.8rem;
+        }
+
+        .position-indicator {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .position-gk-indicator {
+            background-color: #e74c3c;
+        }
+
+        .position-def-indicator {
+            background-color: #f39c12;
+        }
+
+        .position-mid-indicator {
+            background-color: #2ecc71;
+        }
+
+        .position-del-indicator {
+            background-color: #3498db;
+        }
+
+        /* Estilos para las minitarjetas de selección de tipo de equipo */
+        .team-type-selection {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .team-type-card {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, var(--darker), var(--primary-dark));
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+        }
+
+        .team-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-type-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary-dark), var(--darker));
+            box-shadow: 0 0 20px rgba(142, 68, 173, 0.5);
+        }
+
+        .team-type-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .team-type-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            text-align: center;
+        }
+
+        .team-type-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .player-count {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Estilos para el registro */
+        .register-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .register-form {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .register-form h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .step.active {
+            background-color: var(--primary);
+        }
+
+        .step.completed {
+            background-color: var(--success);
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 50px;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .payment-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .payment-amount {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .payment-note {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-logo {
+            text-align: right;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-number {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            font-family: monospace;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-holder, .card-expiry {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.3rem;
+            text-align: left;
+        }
+
+        .card-value {
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--success);
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* Nuevos estilos para la vista previa de la camiseta */
+        .jersey-preview {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+
+        .jersey-display {
+            width: 60px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: all 0.3s ease;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path d="M50,10 C60,10 65,15 65,25 L65,40 C65,50 70,55 80,55 L85,55 C90,55 95,60 95,65 L95,105 C95,110 90,115 85,115 L15,115 C10,115 5,110 5,105 L5,65 C5,60 10,55 15,55 L20,55 C30,55 35,50 35,40 L35,25 C35,15 40,10 50,10 Z" fill="currentColor"/></svg>');
+        }
+
+        /* Estilos para la subida de logo */
+        .logo-upload {
+            margin-top: 1rem;
+        }
+
+        .logo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-top: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        /* Estilos para la tabla de posiciones */
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: var(--darker);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .standings-table th, .standings-table td {
+            padding: 0.8rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .standings-table th {
+            background-color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .standings-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .team-logo-small {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Estilos para los partidos */
+        .match-card {
+            background: linear-gradient(135deg, rgba(46, 49, 146, 0.2), rgba(27, 20, 100, 0.2));
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .match-team {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .match-vs {
+            margin: 0 1rem;
+            font-weight: bold;
+        }
+
+        .match-score {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .score-input {
+            width: 40px;
+            text-align: center;
+            padding: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .score-separator {
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .match-date {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Estilos para el fixture */
+        .fixture-round {
+            margin-bottom: 2rem;
+        }
+
+        .round-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Estilos para la página de contacto mejorada */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            color: var(--primary);
+            width: 30px;
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Estilos para el administrador */
+        .admin-controls {
+            background-color: var(--darker);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+        }
+
+        .generate-fixture-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .generate-fixture-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .save-result-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .save-result-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* NUEVOS ESTILOS PARA LA VISUALIZACIÓN DE EQUIPOS */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .team-card-new {
+            background: linear-gradient(135deg, rgba(46, 49, 146, 0.2), rgba(27, 20, 100, 0.2));
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .team-card-new:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-left-color: var(--secondary);
+        }
+
+        .team-logo-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
+        }
+
+        .team-name-new {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .team-captain-new {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-type-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background-color: var(--primary-dark);
+        }
+
+        .team-color-preview {
+            width: 100%;
+            height: 20px;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-players-count {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Modal para detalles del equipo */
+        .team-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .team-modal-content {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .team-modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .team-modal-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            border: 3px solid var(--primary);
+        }
+
+        .team-modal-info {
+            flex: 1;
+        }
+
+        .team-modal-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .team-modal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--light);
+        }
+
+        .jersey-display-large {
+            width: 120px;
+            height: 160px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 auto;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path d="M50,10 C60,10 65,15 65,25 L65,40 C65,50 70,55 80,55 L85,55 C90,55 95,60 95,65 L95,105 C95,110 90,115 85,115 L15,115 C10,115 5,110 5,105 L5,65 C5,60 10,55 15,55 L20,55 C30,55 35,50 35,40 L35,25 C35,15 40,10 50,10 Z" fill="currentColor"/></svg>');
+        }
+
+        .players-section {
+            margin-top: 2rem;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .player-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .player-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .player-number {
+            background-color: var(--primary-dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .player-position {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .position-gk {
+            background-color: #e74c3c;
+        }
+
+        .position-def {
+            background-color: #f39c12;
+        }
+
+        .position-mid {
+            background-color: #2ecc71;
+        }
+
+        .position-del {
+            background-color: #3498db;
+        }
+
+        .substitute-label {
+            background-color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Estilos para el mensaje de límite de equipos */
+        .max-teams-message {
+            background-color: var(--danger);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .admin-nav-btn {
+                margin: 0.5rem 0;
+                width: 100%;
+            }
+
+            .field {
+                height: 350px;
+            }
+
+            .player-circle {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .player-name {
+                font-size: 9px;
+                max-width: 60px;
+            }
+
+            .registered-players {
+                flex-direction: column;
+            }
+
+            .team-type-selection {
+                flex-direction: column;
+            }
+
+            .team-type-card {
+                min-width: 100%;
+            }
+
+            .register-form {
+                width: 90%;
+                padding: 1.5rem;
+            }
+
+            .step::after {
+                width: 20px;
+            }
+
+            .match-teams {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Responsive para el modal */
+            .team-modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .team-modal-logo {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .team-modal-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .players-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal de detalles del equipo -->
+    <div class="team-modal" id="teamModal">
+        <div class="team-modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div id="teamModalContent">
+                <!-- El contenido se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <h2>Iniciar Sesión como Administrador</h2>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" placeholder="Ingresa tu usuario">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="Ingresa tu contraseña">
+            </div>
+            <button class="login-btn" id="loginBtn">Ingresar</button>
+            <p class="error-message" id="errorMessage"></p>
+            <p style="text-align: center; margin-top: 1rem; color: rgba(255, 255, 255, 0.7);">
+                ¿No tienes cuenta? 
+                <a href="#" id="goToRegister" style="color: var(--secondary); text-decoration: none;">
+                    Regístrate aquí
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="register-container" id="registerContainer">
+        <div class="register-form">
+            <h2>Registro de Administrador</h2>
+            
+            <div class="form-steps">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+            </div>
+            
+            <!-- Paso 1: Información de cuenta -->
+            <div class="form-step active" id="formStep1">
+                <div class="payment-info">
+                    <p>Para registrarte como administrador, debes realizar un pago único de:</p>
+                    <div class="payment-amount">$100,000</div>
+                    <p class="payment-note">Este es un pago simulado, no se realizará ningún cargo real.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regUsername">Nombre de usuario</label>
+                    <input type="text" id="regUsername" placeholder="Crea tu nombre de usuario">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo electrónico</label>
+                    <input type="email" id="regEmail" placeholder="Ingresa tu correo electrónico">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Crea una contraseña segura">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirmar contraseña</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Repite tu contraseña">
+                </div>
+                
+                <div class="form-navigation">
+                    <button class="login-btn" id="nextToStep2">Siguiente</button>
+                </div>
+            </div>
+            
+            <!-- Paso 2: Información de pago -->
+            <div class="form-step" id="formStep2">
+                <div class="credit-card">
+                    <div class="card-logo">
+                        <i class="fab fa-cc-visa"></i>
+                    </div>
+                    <div class="card-number">
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" 
+                               style="background: transparent; border: none; color: white; width: 100%; font-size: 1.2rem; letter-spacing: 2px; font-family: monospace;">
+                    </div>
+                    <div class="card-details">
+                        <div class="card-holder">
+                            <div class="card-label">TITULAR</div>
+                            <input type="text" id="cardHolder" placeholder="JUAN PEREZ" 
+                                   style="background: transparent; border: none; color: white; width: 100%; font-size: 0.9rem; text-transform: uppercase;">
+                        </div>
+                        <div class="card-expiry">
+                            <div class="card-label">EXPIRA</div>
+                            <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5" 
+                                   style="background: transparent; border: none; color: white; width: 100%; font-size: 0.9rem;">
+                        </div>
+                        <div class="card-cvv">
+                            <div class="card-label">CVV</div>
+                            <input type="text" id="cardCvv" placeholder="123" maxlength="3" 
+                                   style="background: transparent; border: none; color: white; width: 100%; font-size: 0.9rem;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button class="login-btn" style="background-color: var(--dark);" id="backToStep1">Atrás</button>
+                    <button class="login-btn" id="nextToStep3">Siguiente</button>
+                </div>
+            </div>
+            
+            <!-- Paso 3: Confirmación -->
+            <div class="form-step" id="formStep3">
+                <div class="payment-info">
+                    <h3>Resumen de tu registro</h3>
+                </div>
+                
+                <div class="form-group">
+                    <label>Usuario:</label>
+                    <div id="summaryUsername" style="padding: 0.5rem; background-color: rgba(255,255,255,0.1); border-radius: 5px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico:</label>
+                    <div id="summaryEmail" style="padding: 0.5rem; background-color: rgba(255,255,255,0.1); border-radius: 5px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Monto a pagar:</label>
+                    <div style="padding: 0.5rem; background-color: rgba(255,255,255,0.1); border-radius: 5px; color: var(--primary); font-weight: bold;">
+                        $100,000
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button class="login-btn" style="background-color: var(--dark);" id="backToStep2">Atrás</button>
+                    <button class="login-btn" id="completeRegistration">Completar Registro</button>
+                </div>
+            </div>
+            
+            <p class="error-message" id="registerErrorMessage"></p>
+            <p class="success-message" id="registerSuccessMessage"></p>
+            
+            <p style="text-align: center; margin-top: 1rem; color: rgba(255, 255, 255, 0.7);">
+                ¿Ya tienes cuenta? 
+                <a href="#" id="goToLogin" style="color: var(--secondary); text-decoration: none;">
+                    Inicia sesión aquí
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Overlay para tarjeta de reserva -->
+    <div class="overlay" id="reservationOverlay"></div>
+
+    <!-- Tarjeta de reserva de cancha -->
+    <div class="reservation-card" id="reservationCard">
+        <button class="close-reservation" id="closeReservation">&times;</button>
+        <h2>Reservar Cancha</h2>
+        <div class="form-group">
+            <label for="reservation-date">Fecha</label>
+            <input type="date" id="reservation-date" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="reservation-time">Hora</label>
+            <input type="time" id="reservation-time" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="reservation-phone">Teléfono de Contacto</label>
+            <input type="tel" id="reservation-phone" class="form-control" required placeholder="Ej: 3001234567">
+        </div>
+        <div class="form-group">
+            <label for="reservation-duration">Duración (horas)</label>
+            <select id="reservation-duration" class="form-control">
+                <option value="1">1 hora</option>
+                <option value="2">2 horas</option>
+                <option value="3">3 horas</option>
+            </select>
+        </div>
+        <button class="reservation-btn" id="confirmReservation">
+            Confirmar Reserva
+        </button>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="./imagen_2025-04-18_202511682-removebg-preview.png" alt="Logo Torneo San Carlos">
+                <div class="logo-text">
+                    <h1>Torneo San Carlos</h1>
+                    <p>Campeonato de Microfútbol 2025</p>
+                </div>
+            </div>
+            <nav>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul id="nav-menu">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="reglamento.html">Reglamento</a></li>
+                    <li><a href="fixture3.html">Fixture</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li>
+                        <button class="admin-nav-btn" id="adminLoginBtn">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </button>
+                    </li>
+                    <li>
+                        <button class="admin-nav-btn" id="adminRegisterBtn" style="background-color: var(--success);">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Inscripciones Abiertas</h2>
+                <p>
+                    Participa en el torneo de microfútbol más emocionante del año. Forma tu
+                    equipo y compite por el título del Campeonato San Carlos.
+                </p>
+                <a href="#inscripcion" class="btn btn-secondary">Inscribir Equipo</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="form-section" id="inscripcion">
+                <!-- Mensaje de límite de equipos -->
+                <div class="max-teams-message" id="maxTeamsMessage">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Se ha alcanzado el límite máximo de 32 equipos registrados.</span>
+                </div>
+
+                <h2 class="section-title">Formulario de Inscripción</h2>
+
+                <!-- Nuevo apartado de selección de tipo de equipo -->
+                <div class="team-type-selection" id="teamTypeSelection">
+                    <div class="team-type-card selected" data-type="micro">
+                        <i class="fas fa-futbol"></i>
+                        <h3>Microfútbol</h3>
+                        <p><span class="player-count">5 jugadores</span> + 2 suplentes</p>
+                        <p>Cancha pequeña</p>
+                    </div>
+                    <div class="team-type-card" data-type="synthetic">
+                        <i class="fas fa-running"></i>
+                        <h3>Sintética</h3>
+                        <p><span class="player-count">7 jugadores</span> + 4 suplentes</p>
+                        <p>Cancha mediana</p>
+                    </div>
+                    <div class="team-type-card" data-type="fut11">
+                        <i class="fas fa-futbol"></i>
+                        <h3>Fútbol 11</h3>
+                        <p><span class="player-count">11 jugadores</span> + 5 suplentes</p>
+                        <p>Cancha grande</p>
+                    </div>
+                </div>
+
+                <form id="team-form">
+                    <input type="hidden" id="team-type" value="micro">
+
+                    <div class="form-group">
+                        <label for="team-name">Nombre del Equipo</label>
+                        <input type="text" id="team-name" class="form-control" required placeholder="Ej: Los Tigres">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-captain">Nombre del Capitán</label>
+                        <input type="text" id="team-captain" class="form-control" required placeholder="Nombre completo del capitán">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-phone">Teléfono de Contacto</label>
+                        <input type="tel" id="team-phone" class="form-control" required placeholder="Ej: 3001234567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-logo">Logo del Equipo (Obligatorio)</label>
+                        <input type="file" id="team-logo" class="form-control" accept="image/*" required>
+                        <div class="logo-preview" id="logo-preview">
+                            <i class="fas fa-camera" style="font-size: 2rem; color: rgba(255,255,255,0.3);"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-color">Color de Camiseta (Obligatorio)</label>
+                        <input type="color" id="team-color" class="form-control" style="height: 50px; padding: 5px" value="#8e44ad" required>
+                        <div class="jersey-preview">
+                            <span>Vista previa:</span>
+                            <div class="jersey-display" id="jersey-preview" style="background-color: #8e44ad;"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jugadores Titulares (<span id="main-players-count">5</span>)</label>
+                        <div class="player-list" id="main-players">
+                            <!-- Jugadores titulares se generan dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Jugadores Suplentes (<span id="substitute-players-count">2</span>)</label>
+                        <div class="player-list" id="substitute-players">
+                            <!-- Jugadores suplentes se generan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Registrar Equipo</button>
+                </form>
+            </section>
+
+            <section class="teams-section">
+                <h2 class="section-title">Equipos Inscritos <span id="teams-count">(0/32)</span></h2>
+                <div class="teams-grid" id="teams-container">
+                    <!-- Aquí se mostrarán los equipos registrados en formato de tarjetas -->
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No hay equipos registrados</h3>
+                        <p>Inscribe tu equipo para participar en el torneo</p>
+                        <a href="#inscripcion" class="btn">Inscribir Equipo</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Nueva sección para cancha didáctica -->
+        <div class="container" style="margin-top: 2rem">
+            <section class="field-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="field-tab">
+                        Cancha Didáctica
+                    </button>
+                    <button class="tab-btn" data-tab="reservation-tab">
+                        Reservar Cancha
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="field-tab">
+                    <h2 class="section-title">Posicionamiento de Jugadores</h2>
+                    <div class="field-type-selector">
+                        <button class="field-type-btn active" data-field="micro">
+                            Microfútbol
+                        </button>
+                        <button class="field-type-btn" data-field="synthetic">Sintética</button>
+                        <button class="field-type-btn" data-field="fut11">Fútbol 11</button>
+                    </div>
+
+                    <div class="field-container">
+                        <div class="field field-micro" id="field">
+                            <!-- Aquí se agregarán los círculos de jugadores -->
+                        </div>
+                    </div>
+
+                    <div id="registered-players-container" style="display: none">
+                        <div class="registered-players" id="registered-players">
+                            <!-- Jugadores registrados aparecerán aquí -->
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1rem">
+                        <button class="btn" id="resetPlayersBtn">Reiniciar Posiciones</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="reservation-tab">
+                    <h2 class="section-title">Reservar Cancha</h2>
+                    <p>Selecciona el tipo de cancha que deseas reservar:</p>
+
+                    <div class="field-type-selector" style="margin-bottom: 2rem">
+                        <button class="field-type-btn active" data-reservation="micro">
+                            Microfútbol
+                        </button>
+                        <button class="field-type-btn" data-reservation="synthetic">
+                            Sintética
+                        </button>
+                        <button class="field-type-btn" data-reservation="fut11">
+                            Fútbol 11
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Horarios Disponibles</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn" style="padding: 0.5rem">8:00 AM</button>
+                            <button class="btn" style="padding: 0.5rem">10:00 AM</button>
+                            <button class="btn" style="padding: 0.5rem">12:00 PM</button>
+                            <button class="btn" style="padding: 0.5rem">2:00 PM</button>
+                            <button class="btn" style="padding: 0.5rem">4:00 PM</button>
+                            <button class="btn" style="padding: 0.5rem">6:00 PM</button>
+                            <button class="btn" style="padding: 0.5rem">8:00 PM</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="openReservationBtn" style="margin-top: 1rem; width: 100%">
+                        <i class="fas fa-calendar-alt"></i> Reservar Cancha
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sección de partidos y tabla de posiciones (solo visible en página de resultados) -->
+        <div id="results-section" style="display: none;">
+            <div class="container" style="margin-top: 2rem">
+                <section class="form-section">
+                    <h2 class="section-title">Partidos</h2>
+                    <div id="matches-container">
+                        <!-- Los partidos se generarán aquí -->
+                    </div>
+                </section>
+
+                <section class="teams-section">
+                    <h2 class="section-title">Tabla de Posiciones</h2>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Equipo</th>
+                                <th>PJ</th>
+                                <th>PG</th>
+                                <th>PE</th>
+                                <th>PP</th>
+                                <th>GF</th>
+                                <th>GC</th>
+                                <th>DG</th>
+                                <th>Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body">
+                            <!-- La tabla de posiciones se generará aquí -->
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </div>
+
+        <!-- Sección de fixture (solo visible en página de fixture) -->
+        <div id="fixture-section" style="display: none;">
+            <div class="container" style="margin-top: 2rem">
+                <section class="form-section">
+                    <h2 class="section-title">Fixture del Torneo</h2>
+                    <div id="fixture-container">
+                        <!-- El fixture se generará aquí -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Sección de contacto mejorada (solo visible en página de contacto) -->
+        <div id="contact-section" style="display: none;">
+            <div class="container" style="margin-top: 2rem">
+                <section class="form-section">
+                    <h2 class="section-title">Contacto</h2>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3>Información de Contacto</h3>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <p><strong>Dirección:</strong></p>
+                                    <p>Canchas San Carlos, Calle 123 #45-67, Ciudad</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <p><strong>Teléfono:</strong></p>
+                                    <p>+57 (123) 456-7890</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <p><strong>Email:</strong></p>
+                                    <p>info@torneosancarlos.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <p><strong>Horarios de Atención:</strong></p>
+                                    <p>Lunes a Viernes: 8:00 AM - 8:00 PM</p>
+                                    <p>Sábados y Domingos: 7:00 AM - 10:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info">
+                            <h3>Envíanos un Mensaje</h3>
+                            <div class="form-group">
+                                <label for="contact-name">Nombre</label>
+                                <input type="text" id="contact-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Mensaje</label>
+                                <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button class="btn" id="send-message-btn">Enviar Mensaje</button>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.785134299577!2d-74.0839079250187!3d4.638050942153192!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bfd2da6cb29%3A0x239d635520a33914!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1sen!2sus!4v1629990000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Panel de administración (solo visible para administradores) -->
+        <div id="admin-panel" style="display: none;">
+            <div class="admin-controls">
+                <h2 class="section-title">Panel de Administración</h2>
+                <div class="admin-section">
+                    <h3>Generar Fixture</h3>
+                    <p>Haz clic en el botón para generar el fixture del torneo aleatoriamente.</p>
+                    <button class="generate-fixture-btn" id="generate-fixture-btn">Generar Fixture</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">
+                © 2023 Torneo San Carlos de Microfútbol. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Base de datos simulada con localStorage
+        const DB_KEYS = {
+            TEAMS: 'sanCarlosTeams',
+            MATCHES: 'sanCarlosMatches',
+            STANDINGS: 'sanCarlosStandings',
+            FIXTURE: 'sanCarlosFixture',
+            ADMIN_ACCOUNTS: 'adminAccounts',
+            ADMIN_LOGGED_IN: 'adminLoggedIn'
+        };
+
+        // Límite máximo de equipos
+        const MAX_TEAMS = 32;
+
+        // Inicializar la base de datos
+        function initDatabase() {
+            if (!localStorage.getItem(DB_KEYS.TEAMS)) {
+                localStorage.setItem(DB_KEYS.TEAMS, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.MATCHES)) {
+                localStorage.setItem(DB_KEYS.MATCHES, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.STANDINGS)) {
+                localStorage.setItem(DB_KEYS.STANDINGS, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.FIXTURE)) {
+                localStorage.setItem(DB_KEYS.FIXTURE, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(DB_KEYS.ADMIN_ACCOUNTS)) {
+                localStorage.setItem(DB_KEYS.ADMIN_ACCOUNTS, JSON.stringify([]));
+            }
+        }
+
+        // Función para obtener la página actual
+        function getCurrentPage() {
+            const path = window.location.pathname;
+            if (path.includes('resultados.html')) return 'resultados';
+            if (path.includes('fixture.html')) return 'fixture';
+            if (path.includes('contacto.html')) return 'contacto';
+            if (path.includes('reglamento.html')) return 'reglamento';
+            return 'index';
+        }
+
+        // Mostrar secciones según la página
+        function showPageSections() {
+            const currentPage = getCurrentPage();
+            
+            // Ocultar todas las secciones primero
+            document.getElementById('results-section').style.display = 'none';
+            document.getElementById('fixture-section').style.display = 'none';
+            document.getElementById('contact-section').style.display = 'none';
+            
+            // Mostrar la sección correspondiente
+            if (currentPage === 'resultados') {
+                document.getElementById('results-section').style.display = 'block';
+                loadMatches();
+                loadStandings();
+            } else if (currentPage === 'fixture') {
+                document.getElementById('fixture-section').style.display = 'block';
+                loadFixture();
+            } else if (currentPage === 'contacto') {
+                document.getElementById('contact-section').style.display = 'block';
+                setupContactForm();
+            }
+            
+            // Verificar si es administrador
+            checkAdminSession();
+        }
+
+        // Configurar el formulario de contacto
+        function setupContactForm() {
+            document.getElementById('send-message-btn').addEventListener('click', function() {
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const message = document.getElementById('contact-message').value;
+                
+                if (!name || !email || !message) {
+                    alert('Por favor completa todos los campos del formulario de contacto');
+                    return;
+                }
+                
+                alert('¡Mensaje enviado con éxito! Te contactaremos pronto.');
+                document.getElementById('contact-name').value = '';
+                document.getElementById('contact-email').value = '';
+                document.getElementById('contact-message').value = '';
+            });
+        }
+
+        // Función para cargar partidos
+        function loadMatches() {
+            const matches = JSON.parse(localStorage.getItem(DB_KEYS.MATCHES)) || [];
+            const matchesContainer = document.getElementById('matches-container');
+            
+            if (matches.length === 0) {
+                matchesContainer.innerHTML = '<div class="empty-state"><i class="fas fa-futbol"></i><h3>No hay partidos programados</h3><p>Los partidos aparecerán aquí una vez generado el fixture</p></div>';
+                return;
+            }
+            
+            matchesContainer.innerHTML = '';
+            matches.forEach(match => {
+                const matchElement = document.createElement('div');
+                matchElement.className = 'match-card';
+                
+                matchElement.innerHTML = `
+                    <div class="match-teams">
+                        <div class="match-team">
+                            <img src="${match.team1.logo}" class="team-logo-small" alt="${match.team1.name}">
+                            <span>${match.team1.name}</span>
+                        </div>
+                        <div class="match-vs">VS</div>
+                        <div class="match-team">
+                            <img src="${match.team2.logo}" class="team-logo-small" alt="${match.team2.name}">
+                            <span>${match.team2.name}</span>
+                        </div>
+                    </div>
+                    <div class="match-score">
+                        <input type="number" class="score-input" min="0" value="${match.score1 !== null ? match.score1 : ''}" 
+                            ${isAdmin() ? '' : 'disabled'} data-match-id="${match.id}" data-team="1">
+                        <span class="score-separator">-</span>
+                        <input type="number" class="score-input" min="0" value="${match.score2 !== null ? match.score2 : ''}" 
+                            ${isAdmin() ? '' : 'disabled'} data-match-id="${match.id}" data-team="2">
+                    </div>
+                    <div class="match-date">${new Date(match.date).toLocaleDateString()} - ${match.time}</div>
+                    ${isAdmin() ? `<button class="save-result-btn" data-match-id="${match.id}">Guardar Resultado</button>` : ''}
+                `;
+                
+                matchesContainer.appendChild(matchElement);
+            });
+            
+            // Agregar event listeners para los botones de guardar resultado
+            if (isAdmin()) {
+                document.querySelectorAll('.save-result-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const matchId = this.dataset.matchId;
+                        const score1 = document.querySelector(`.score-input[data-match-id="${matchId}"][data-team="1"]`).value;
+                        const score2 = document.querySelector(`.score-input[data-match-id="${matchId}"][data-team="2"]`).value;
+                        
+                        if (score1 === '' || score2 === '') {
+                            alert('Por favor ingresa ambos resultados');
+                            return;
+                        }
+                        
+                        saveMatchResult(matchId, parseInt(score1), parseInt(score2));
+                    });
+                });
+            }
+        }
+
+        // Función para guardar resultado de partido
+        function saveMatchResult(matchId, score1, score2) {
+            const matches = JSON.parse(localStorage.getItem(DB_KEYS.MATCHES)) || [];
+            const matchIndex = matches.findIndex(m => m.id === matchId);
+            
+            if (matchIndex !== -1) {
+                matches[matchIndex].score1 = score1;
+                matches[matchIndex].score2 = score2;
+                matches[matchIndex].played = true;
+                
+                localStorage.setItem(DB_KEYS.MATCHES, JSON.stringify(matches));
+                updateStandings(matches[matchIndex]);
+                alert('Resultado guardado correctamente');
+                loadMatches();
+                loadStandings();
+            }
+        }
+
+        // Función para actualizar la tabla de posiciones
+        function updateStandings(match) {
+            const standings = JSON.parse(localStorage.getItem(DB_KEYS.STANDINGS)) || [];
+            const team1Index = standings.findIndex(t => t.id === match.team1.id);
+            const team2Index = standings.findIndex(t => t.id === match.team2.id);
+            
+            // Si el equipo no existe en la tabla, agregarlo
+            if (team1Index === -1) {
+                standings.push({
+                    id: match.team1.id,
+                    name: match.team1.name,
+                    logo: match.team1.logo,
+                    played: 0,
+                    won: 0,
+                    drawn: 0,
+                    lost: 0,
+                    goalsFor: 0,
+                    goalsAgainst: 0,
+                    points: 0
+                });
+            }
+            
+            if (team2Index === -1) {
+                standings.push({
+                    id: match.team2.id,
+                    name: match.team2.name,
+                    logo: match.team2.logo,
+                    played: 0,
+                    won: 0,
+                    drawn: 0,
+                    lost: 0,
+                    goalsFor: 0,
+                    goalsAgainst: 0,
+                    points: 0
+                });
+            }
+            
+            // Actualizar estadísticas
+            const updatedStandings = standings.map(team => {
+                if (team.id === match.team1.id) {
+                    return updateTeamStats(team, match.score1, match.score2);
+                } else if (team.id === match.team2.id) {
+                    return updateTeamStats(team, match.score2, match.score1);
+                }
+                return team;
+            });
+            
+            // Ordenar por puntos y diferencia de goles
+            updatedStandings.sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                return (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst);
+            });
+            
+            localStorage.setItem(DB_KEYS.STANDINGS, JSON.stringify(updatedStandings));
+            loadStandings();
+        }
+
+        // Función auxiliar para actualizar estadísticas de equipo
+        function updateTeamStats(team, goalsFor, goalsAgainst) {
+            team.played += 1;
+            team.goalsFor += goalsFor;
+            team.goalsAgainst += goalsAgainst;
+            
+            if (goalsFor > goalsAgainst) {
+                team.won += 1;
+                team.points += 3;
+            } else if (goalsFor === goalsAgainst) {
+                team.drawn += 1;
+                team.points += 1;
+            } else {
+                team.lost += 1;
+            }
+            
+            return team;
+        }
+
+        // Función para cargar tabla de posiciones
+        function loadStandings() {
+            const standings = JSON.parse(localStorage.getItem(DB_KEYS.STANDINGS)) || [];
+            const standingsBody = document.getElementById('standings-body');
+            
+            if (standings.length === 0) {
+                standingsBody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem;">No hay datos disponibles</td></tr>';
+                return;
+            }
+            
+            standingsBody.innerHTML = '';
+            standings.forEach((team, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><img src="${team.logo}" class="team-logo-small" alt="${team.name}"> ${team.name}</td>
+                    <td>${team.played}</td>
+                    <td>${team.won}</td>
+                    <td>${team.drawn}</td>
+                    <td>${team.lost}</td>
+                    <td>${team.goalsFor}</td>
+                    <td>${team.goalsAgainst}</td>
+                    <td>${team.goalsFor - team.goalsAgainst}</td>
+                    <td><strong>${team.points}</strong></td>
+                `;
+                standingsBody.appendChild(row);
+            });
+        }
+
+        // Función para cargar fixture
+        function loadFixture() {
+            const fixture = JSON.parse(localStorage.getItem(DB_KEYS.FIXTURE)) || [];
+            const fixtureContainer = document.getElementById('fixture-container');
+            
+            if (fixture.length === 0) {
+                fixtureContainer.innerHTML = '<div class="empty-state"><i class="fas fa-calendar"></i><h3>No hay fixture generado</h3><p>El administrador debe generar el fixture del torneo</p></div>';
+                return;
+            }
+            
+            // Agrupar partidos por fecha
+            const matchesByDate = {};
+            fixture.forEach(match => {
+                const dateKey = match.date;
+                if (!matchesByDate[dateKey]) {
+                    matchesByDate[dateKey] = [];
+                }
+                matchesByDate[dateKey].push(match);
+            });
+            
+            fixtureContainer.innerHTML = '';
+            Object.keys(matchesByDate).forEach(date => {
+                const roundElement = document.createElement('div');
+                roundElement.className = 'fixture-round';
+                
+                roundElement.innerHTML = `<h3 class="round-title">Fecha: ${new Date(date).toLocaleDateString()}</h3>`;
+                
+                matchesByDate[date].forEach(match => {
+                    const matchElement = document.createElement('div');
+                    matchElement.className = 'match-card';
+                    
+                    matchElement.innerHTML = `
+                        <div class="match-teams">
+                            <div class="match-team">
+                                <img src="${match.team1.logo}" class="team-logo-small" alt="${match.team1.name}">
+                                <span>${match.team1.name}</span>
+                            </div>
+                            <div class="match-vs">VS</div>
+                            <div class="match-team">
+                                <img src="${match.team2.logo}" class="team-logo-small" alt="${match.team2.name}">
+                                <span>${match.team2.name}</span>
+                            </div>
+                        </div>
+                        <div class="match-date">Hora: ${match.time} - Cancha: ${match.field}</div>
+                    `;
+                    
+                    roundElement.appendChild(matchElement);
+                });
+                
+                fixtureContainer.appendChild(roundElement);
+            });
+        }
+
+        // Función para generar fixture aleatorio
+        function generateFixture() {
+            const teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+            
+            if (teams.length < 2) {
+                alert('Se necesitan al menos 2 equipos para generar un fixture');
+                return;
+            }
+            
+            // Mezclar equipos aleatoriamente
+            const shuffledTeams = [...teams].sort(() => Math.random() - 0.5);
+            const matches = [];
+            const fields = ['Cancha 1', 'Cancha 2', 'Cancha 3'];
+            const times = ['10:00', '12:00', '14:00', '16:00', '18:00'];
+            
+            // Crear emparejamientos
+            for (let i = 0; i < shuffledTeams.length; i += 2) {
+                if (i + 1 < shuffledTeams.length) {
+                    const date = new Date();
+                    date.setDate(date.getDate() + Math.floor(i / 2) * 7); // Partidos cada 7 días
+                    
+                    matches.push({
+                        id: 'match-' + Date.now() + Math.random().toString(36).substr(2, 9),
+                        team1: {
+                            id: shuffledTeams[i].id,
+                            name: shuffledTeams[i].name,
+                            logo: shuffledTeams[i].logo
+                        },
+                        team2: {
+                            id: shuffledTeams[i + 1].id,
+                            name: shuffledTeams[i + 1].name,
+                            logo: shuffledTeams[i + 1].logo
+                        },
+                        date: date.toISOString().split('T')[0],
+                        time: times[Math.floor(Math.random() * times.length)],
+                        field: fields[Math.floor(Math.random() * fields.length)],
+                        score1: null,
+                        score2: null,
+                        played: false
+                    });
+                }
+            }
+            
+            localStorage.setItem(DB_KEYS.MATCHES, JSON.stringify(matches));
+            localStorage.setItem(DB_KEYS.FIXTURE, JSON.stringify(matches));
+            
+            alert('Fixture generado correctamente');
+            loadMatches();
+            loadFixture();
+        }
+
+        // Función para verificar si el usuario es administrador
+        function isAdmin() {
+            return localStorage.getItem(DB_KEYS.ADMIN_LOGGED_IN) === 'true';
+        }
+
+        // Función para verificar sesión de administrador
+        function checkAdminSession() {
+            if (isAdmin()) {
+                document.getElementById('admin-panel').style.display = 'block';
+                
+                // Agregar event listener para el botón de generar fixture
+                document.getElementById('generate-fixture-btn').addEventListener('click', generateFixture);
+            }
+        }
+
+        // Función para cargar equipos desde localStorage
+        function loadTeams() {
+            const teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+            const teamsContainer = document.getElementById('teams-container');
+            const teamsCount = document.getElementById('teams-count');
+            const maxTeamsMessage = document.getElementById('maxTeamsMessage');
+
+            // Actualizar contador
+            teamsCount.textContent = `(${teams.length}/${MAX_TEAMS})`;
+
+            // Mostrar u ocultar mensaje de límite
+            if (teams.length >= MAX_TEAMS) {
+                maxTeamsMessage.style.display = 'block';
+            } else {
+                maxTeamsMessage.style.display = 'none';
+            }
+
+            if (teams.length === 0) {
+                teamsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No hay equipos registrados</h3>
+                        <p>Inscribe tu equipo para participar en el torneo</p>
+                        <a href="#inscripcion" class="btn">Inscribir Equipo</a>
+                    </div>
+                `;
+                return;
+            }
+
+            teamsContainer.innerHTML = '';
+            teams.forEach((team, index) => {
+                displayTeamCard(team, index);
+            });
+        }
+
+        // Función para mostrar equipo en formato de tarjeta
+        function displayTeamCard(team, index) {
+            const teamsContainer = document.getElementById('teams-container');
+
+            // Crear elemento de tarjeta
+            const teamCard = document.createElement('div');
+            teamCard.className = 'team-card-new fade-in';
+            teamCard.style.borderLeftColor = team.color;
+            teamCard.dataset.index = index;
+
+            // Obtener nombre del tipo de equipo
+            const teamTypeName = team.type === 'micro' ? 'Microfútbol' : 
+                                team.type === 'synthetic' ? 'Sintética' : 'Fútbol 11';
+
+            // Calcular total de jugadores
+            const totalPlayers = team.mainPlayers.length + team.substitutePlayers.length;
+
+            // Crear HTML de la tarjeta
+            teamCard.innerHTML = `
+                <div>
+                    <img src="${team.logo}" class="team-logo-large" alt="${team.name}">
+                    <h3 class="team-name-new">${team.name}</h3>
+                    <p class="team-captain-new">Capitán: ${team.captain}</p>
+                    <span class="team-type-badge">${teamTypeName}</span>
+                    <div class="team-color-preview" style="background-color: ${team.color};"></div>
+                </div>
+                <div>
+                    <p class="team-players-count">${totalPlayers} jugadores</p>
+                    <button class="delete-team" data-index="${index}"><i class="fas fa-trash"></i> Eliminar</button>
+                </div>
+            `;
+
+            // Agregar evento de clic para abrir modal
+            teamCard.addEventListener('click', function(e) {
+                // Evitar que se abra el modal si se hace clic en el botón de eliminar
+                if (!e.target.closest('.delete-team')) {
+                    openTeamModal(team, index);
+                }
+            });
+
+            // Agregar evento al botón de eliminar
+            teamCard.querySelector('.delete-team').addEventListener('click', function(e) {
+                e.stopPropagation(); // Evitar que el clic se propague al card
+                deleteTeam(index);
+            });
+
+            // Agregar tarjeta al contenedor
+            teamsContainer.appendChild(teamCard);
+        }
+
+        // Función para abrir modal con detalles del equipo
+        function openTeamModal(team, index) {
+            const modal = document.getElementById('teamModal');
+            const modalContent = document.getElementById('teamModalContent');
+            
+            // Obtener nombre del tipo de equipo
+            const teamTypeName = team.type === 'micro' ? 'Microfútbol' : 
+                                team.type === 'synthetic' ? 'Sintética' : 'Fútbol 11';
+            
+            // Función para obtener nombre completo de la posición
+            function getPositionFullName(position) {
+                switch (position) {
+                    case 'GK': return 'Portero';
+                    case 'DEF': return 'Defensa';
+                    case 'MID': return 'Mediocampista';
+                    case 'DEL': return 'Delantero';
+                    default: return position;
+                }
+            }
+            
+            // Crear HTML del modal
+            modalContent.innerHTML = `
+                <div class="team-modal-header">
+                    <img src="${team.logo}" class="team-modal-logo" alt="${team.name}">
+                    <div class="team-modal-info">
+                        <h2 class="team-modal-name">${team.name}</h2>
+                        <p><strong>Capitán:</strong> ${team.captain}</p>
+                        <p><strong>Teléfono:</strong> ${team.phone}</p>
+                        <p><strong>Fecha de registro:</strong> ${new Date(team.date).toLocaleDateString()}</p>
+                    </div>
+                </div>
+                
+                <div class="team-modal-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Tipo de equipo</div>
+                        <div class="detail-value">${teamTypeName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Color de camiseta</div>
+                        <div class="detail-value">
+                            <div class="jersey-display-large" style="color: ${team.color};"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Total de jugadores</div>
+                        <div class="detail-value">${team.mainPlayers.length + team.substitutePlayers.length}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Jugadores titulares</div>
+                        <div class="detail-value">${team.mainPlayers.length}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Jugadores suplentes</div>
+                        <div class="detail-value">${team.substitutePlayers.length}</div>
+                    </div>
+                </div>
+                
+                <div class="players-section">
+                    <h3>Jugadores Titulares</h3>
+                    <div class="players-grid">
+                        ${team.mainPlayers.map(player => `
+                            <div class="player-card">
+                                <div class="player-name">${player.name}</div>
+                                <div class="player-details">
+                                    <span class="player-number">#${player.number}</span>
+                                    <span class="player-position ${'position-' + player.position.toLowerCase()}">
+                                        ${getPositionFullName(player.position)}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                ${team.substitutePlayers.length > 0 ? `
+                <div class="players-section">
+                    <h3>Jugadores Suplentes <span class="substitute-label">Suplentes</span></h3>
+                    <div class="players-grid">
+                        ${team.substitutePlayers.map(player => `
+                            <div class="player-card">
+                                <div class="player-name">${player.name}</div>
+                                <div class="player-details">
+                                    <span class="player-number">#${player.number}</span>
+                                    <span class="player-position ${'position-' + player.position.toLowerCase()}">
+                                        ${getPositionFullName(player.position)}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="delete-team btn" data-index="${index}" style="background-color: var(--danger);">
+                        <i class="fas fa-trash"></i> Eliminar Equipo
+                    </button>
+                </div>
+            `;
+            
+            // Agregar evento al botón de eliminar en el modal
+            modalContent.querySelector('.delete-team').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de eliminar este equipo?')) {
+                    deleteTeam(index);
+                    closeTeamModal();
+                }
+            });
+            
+            // Mostrar modal
+            modal.style.display = 'flex';
+        }
+
+        // Función para cerrar el modal
+        function closeTeamModal() {
+            document.getElementById('teamModal').style.display = 'none';
+        }
+
+        // Función para eliminar equipo
+        function deleteTeam(index) {
+            if (!confirm('¿Estás seguro de eliminar este equipo?')) return;
+
+            let teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+            teams.splice(index, 1);
+            localStorage.setItem(DB_KEYS.TEAMS, JSON.stringify(teams));
+            loadTeams();
+            updateRegisteredPlayers();
+        }
+
+        // Event listener para cerrar el modal
+        document.getElementById('closeModal').addEventListener('click', closeTeamModal);
+
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('teamModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTeamModal();
+            }
+        });
+
+        // Función para guardar equipo en localStorage
+        function saveTeam(team) {
+            let teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+            
+            // Verificar si se ha alcanzado el límite máximo
+            if (teams.length >= MAX_TEAMS) {
+                alert(`Se ha alcanzado el límite máximo de ${MAX_TEAMS} equipos. No se pueden registrar más equipos.`);
+                return false;
+            }
+            
+            // Generar ID único para el equipo
+            team.id = 'team-' + Date.now() + Math.random().toString(36).substr(2, 9);
+            
+            teams.push(team);
+            localStorage.setItem(DB_KEYS.TEAMS, JSON.stringify(teams));
+            return true;
+        }
+
+        // Función para actualizar la vista previa de la camiseta
+        function updateJerseyPreview() {
+            const color = document.getElementById('team-color').value;
+            document.getElementById('jersey-preview').style.backgroundColor = color;
+        }
+
+        // Función para previsualizar el logo
+        function previewLogo(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('logo-preview');
+                output.innerHTML = `<img src="${reader.result}" alt="Vista previa del logo">`;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // Función para generar campos de jugadores según el tipo de equipo
+        function generatePlayerFields(teamType) {
+            let mainPlayersRequired, substitutePlayersRequired;
+
+            switch (teamType) {
+                case 'micro':
+                    mainPlayersRequired = 5;
+                    substitutePlayersRequired = 2;
+                    break;
+                case 'synthetic':
+                    mainPlayersRequired = 7;
+                    substitutePlayersRequired = 4;
+                    break;
+                case 'fut11':
+                    mainPlayersRequired = 11;
+                    substitutePlayersRequired = 5;
+                    break;
+                default:
+                    mainPlayersRequired = 5;
+                    substitutePlayersRequired = 2;
+            }
+
+            // Actualizar contadores
+            document.getElementById('main-players-count').textContent = mainPlayersRequired;
+            document.getElementById('substitute-players-count').textContent = substitutePlayersRequired;
+
+            // Generar campos para jugadores titulares
+            const mainPlayersContainer = document.getElementById('main-players');
+            mainPlayersContainer.innerHTML = '';
+
+            for (let i = 0; i < mainPlayersRequired; i++) {
+                const playerItem = document.createElement('div');
+                playerItem.className = 'player-item';
+                playerItem.innerHTML = `
+                    <input type="text" class="form-control player-input" required placeholder="Nombre Jugador ${i + 1}">
+                    <input type="number" min="1" max="99" class="player-number" required placeholder="Dorsal" value="${i + 1}">
+                    <select class="player-position">
+                        <option value="GK">Portero</option>
+                        <option value="DEF">Defensa</option>
+                        <option value="MID">Mediocampista</option>
+                        <option value="DEL" selected>Delantero</option>
+                    </select>
+                `;
+                mainPlayersContainer.appendChild(playerItem);
+            }
+
+            // Generar campos para jugadores suplentes
+            const substitutePlayersContainer = document.getElementById('substitute-players');
+            substitutePlayersContainer.innerHTML = '';
+
+            for (let i = 0; i < substitutePlayersRequired; i++) {
+                const playerItem = document.createElement('div');
+                playerItem.className = 'player-item';
+                playerItem.innerHTML = `
+                    <input type="text" class="form-control substitute-input" placeholder="Nombre Suplente ${i + 1} (Opcional)">
+                    <input type="number" min="1" max="99" class="player-number" placeholder="Dorsal" value="${mainPlayersRequired + i + 1}">
+                    <select class="player-position">
+                        <option value="GK">Portero</option>
+                        <option value="DEF">Defensa</option>
+                        <option value 'MID'>Mediocampista</option>
+                        <option value="DEL" selected>Delantero</option>
+                    </select>
+                `;
+                substitutePlayersContainer.appendChild(playerItem);
+            }
+        }
+
+        // Inicializar la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar base de datos
+            initDatabase();
+            
+            // Mostrar secciones según la página
+            showPageSections();
+            
+            // Cargar equipos guardados
+            loadTeams();
+            
+            // Generar campos de jugadores iniciales
+            generatePlayerFields('micro');
+            
+            // Event listener para el selector de color de camiseta
+            document.getElementById('team-color').addEventListener('input', updateJerseyPreview);
+            
+            // Event listener para la subida de logo
+            document.getElementById('team-logo').addEventListener('change', previewLogo);
+            
+            // Event listener para la selección de tipo de equipo
+            document.querySelectorAll('.team-type-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remover selección anterior
+                    document.querySelectorAll('.team-type-card').forEach(c => c.classList.remove('selected'));
+                    
+                    // Añadir selección actual
+                    this.classList.add('selected');
+                    
+                    // Actualizar valor del tipo de equipo
+                    const selectedType = this.dataset.type;
+                    document.getElementById('team-type').value = selectedType;
+                    
+                    // Generar campos de jugadores según el tipo
+                    generatePlayerFields(selectedType);
+                });
+            });
+            
+            // Event listener para el formulario de equipo
+            document.getElementById('team-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Verificar el límite antes de procesar el formulario
+                const teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+                if (teams.length >= MAX_TEAMS) {
+                    alert(`Se ha alcanzado el límite máximo de ${MAX_TEAMS} equipos. No se pueden registrar más equipos.`);
+                    return;
+                }
+                
+                // Obtener datos del formulario
+                const teamName = document.getElementById('team-name').value;
+                const teamCaptain = document.getElementById('team-captain').value;
+                const teamPhone = document.getElementById('team-phone').value;
+                const teamColor = document.getElementById('team-color').value;
+                const teamType = document.getElementById('team-type').value;
+                const teamLogoInput = document.getElementById('team-logo');
+                
+                // Validar que se haya subido un logo
+                if (!teamLogoInput.files || !teamLogoInput.files[0]) {
+                    alert('Por favor sube un logo para tu equipo');
+                    return;
+                }
+                
+                // Leer el logo como URL de datos
+                const reader = new FileReader();
+                reader.onload = function() {
+                    const teamLogo = reader.result;
+                    
+                    // Obtener jugadores titulares
+                    const mainPlayers = [];
+                    const mainPlayerInputs = document.querySelectorAll('#main-players .player-input');
+                    const mainPlayerNumbers = document.querySelectorAll('#main-players .player-number');
+                    const mainPlayerPositions = document.querySelectorAll('#main-players .player-position');
+                    
+                    mainPlayerInputs.forEach((input, index) => {
+                        if (input.value.trim() !== '') {
+                            mainPlayers.push({
+                                name: input.value.trim(),
+                                number: mainPlayerNumbers[index].value || index + 1,
+                                position: mainPlayerPositions[index].value
+                            });
+                        }
+                    });
+                    
+                    // Obtener jugadores suplentes
+                    const substitutePlayers = [];
+                    const substituteInputs = document.querySelectorAll('#substitute-players .substitute-input');
+                    const substituteNumbers = document.querySelectorAll('#substitute-players .player-number');
+                    const substitutePositions = document.querySelectorAll('#substitute-players .player-position');
+                    
+                    substituteInputs.forEach((input, index) => {
+                        if (input.value.trim() !== '') {
+                            substitutePlayers.push({
+                                name: input.value.trim(),
+                                number: substituteNumbers[index].value || mainPlayers.length + index + 1,
+                                position: substitutePositions[index].value
+                            });
+                        }
+                    });
+                    
+                    // Validar que haya suficientes jugadores titulares según el tipo de equipo
+                    let minPlayersRequired;
+                    switch (teamType) {
+                        case 'micro': minPlayersRequired = 5; break;
+                        case 'synthetic': minPlayersRequired = 7; break;
+                        case 'fut11': minPlayersRequired = 11; break;
+                        default: minPlayersRequired = 5;
+                    }
+                    
+                    if (mainPlayers.length < minPlayersRequired) {
+                        alert(`Debes ingresar al menos ${minPlayersRequired} jugadores titulares para ${teamType === 'micro' ? 'microfútbol' : teamType === 'synthetic' ? 'sintética' : 'fútbol 11'}`);
+                        return;
+                    }
+                    
+                    // Validar que haya máximo 1 portero en titulares
+                    const gkCount = mainPlayers.filter(player => player.position === 'GK').length;
+                    if (gkCount > 1) {
+                        alert('Solo puede haber 1 portero (GK) en los jugadores titulares');
+                        return;
+                    }
+                    
+                    // Validar dorsales únicos
+                    const allNumbers = [...mainPlayers, ...substitutePlayers].map(p => p.number);
+                    const uniqueNumbers = [...new Set(allNumbers)];
+                    if (allNumbers.length !== uniqueNumbers.length) {
+                        alert('Los números de dorsal deben ser únicos para cada jugador');
+                        return;
+                    }
+                    
+                    // Crear objeto del equipo
+                    const team = {
+                        name: teamName,
+                        captain: teamCaptain,
+                        phone: teamPhone,
+                        color: teamColor,
+                        logo: teamLogo,
+                        type: teamType,
+                        mainPlayers: mainPlayers,
+                        substitutePlayers: substitutePlayers,
+                        date: new Date().toLocaleString()
+                    };
+                    
+                    // Guardar equipo
+                    if (saveTeam(team)) {
+                        // Mostrar equipo
+                        displayTeamCard(team, JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)).length - 1);
+                        
+                        // Actualizar jugadores para la cancha didáctica
+                        updateRegisteredPlayers();
+                        
+                        // Resetear formulario
+                        document.getElementById('team-form').reset();
+                        document.getElementById('team-color').value = '#8e44ad';
+                        document.getElementById('logo-preview').innerHTML = '<i class="fas fa-camera" style="font-size: 2rem; color: rgba(255,255,255,0.3);"></i>';
+                        updateJerseyPreview();
+                        
+                        // Restablecer campos de jugadores
+                        generatePlayerFields(teamType);
+                        
+                        // Mostrar mensaje de éxito
+                        alert('¡Equipo registrado con éxito!');
+                    }
+                };
+                
+                reader.readAsDataURL(teamLogoInput.files[0]);
+            });
+            
+            // Menu hamburguesa
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+
+            // Efecto de scroll suave para los enlaces
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                        });
+                    }
+                });
+            });
+
+            // Cancha didáctica
+            const field = document.getElementById('field');
+            let playersOnField = [];
+
+            // Cambiar tipo de cancha
+            const fieldTypeBtns = document.querySelectorAll('[data-field]');
+            fieldTypeBtns.forEach((btn) => {
+                btn.addEventListener('click', function() {
+                    fieldTypeBtns.forEach((b) => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    field.className = 'field';
+                    field.classList.add(`field-${this.dataset.field}`);
+                });
+            });
+
+            // Reiniciar posiciones
+            document.getElementById('resetPlayersBtn').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de reiniciar todas las posiciones?')) {
+                    playersOnField.forEach((player) => {
+                        field.removeChild(player.element);
+                        // Mostrar el jugador en la lista de disponibles
+                        const originalPlayer = document.getElementById(player.elementId);
+                        if (originalPlayer) {
+                            originalPlayer.style.display = 'flex';
+                        }
+                    });
+                    playersOnField = [];
+                }
+            });
+
+            // Función para actualizar jugadores registrados
+            function updateRegisteredPlayers() {
+                const container = document.getElementById('registered-players-container');
+                const playersContainer = document.getElementById('registered-players');
+
+                container.style.display = 'block';
+                playersContainer.innerHTML = '';
+
+                const teams = JSON.parse(localStorage.getItem(DB_KEYS.TEAMS)) || [];
+
+                if (teams.length === 0) {
+                    container.style.display = 'none';
+                    return;
+                }
+
+                teams.forEach((team) => {
+                    // Crear contenedor para este equipo
+                    const teamContainer = document.createElement('div');
+                    teamContainer.className = 'team-players-container';
+
+                    // Título del equipo con color
+                    const teamTitle = document.createElement('div');
+                    teamTitle.className = 'team-players-title';
+                    teamTitle.textContent = team.name;
+                    teamTitle.style.color = team.color;
+
+                    teamContainer.appendChild(teamTitle);
+
+                    // Combinar titulares y suplentes
+                    const allPlayers = [...team.mainPlayers, ...team.substitutePlayers];
+
+                    allPlayers.forEach((player) => {
+                        const playerElement = document.createElement('div');
+                        playerElement.className = 'registered-player';
+                        playerElement.style.backgroundColor = team.color;
+                        playerElement.id = `player-${team.name.replace(/\s+/g, '-')}-${player.number}`;
+
+                        // Obtener clase CSS para el indicador de posición
+                        let positionClass = '';
+                        switch (player.position) {
+                            case 'GK':
+                                positionClass = 'position-gk-indicator';
+                                break;
+                            case 'DEF':
+                                positionClass = 'position-def-indicator';
+                                break;
+                            case 'MID':
+                                positionClass = 'position-mid-indicator';
+                                break;
+                            case 'DEL':
+                                positionClass = 'position-del-indicator';
+                                break;
+                        }
+
+                        playerElement.innerHTML = `
+                            <i class="fas fa-user"></i>
+                            ${player.name} (${player.number})
+                            <span class="position-indicator ${positionClass}">${getPositionName(player.position)}</span>
+                        `;
+                        playerElement.dataset.number = player.number;
+                        playerElement.dataset.position = player.position;
+                        playerElement.dataset.name = player.name;
+                        playerElement.dataset.teamColor = team.color;
+                        playerElement.dataset.elementId = playerElement.id;
+
+                        // Hacer jugador arrastrable
+                        playerElement.draggable = true;
+                        playerElement.addEventListener('dragstart', dragStart);
+
+                        teamContainer.appendChild(playerElement);
+                    });
+
+                    playersContainer.appendChild(teamContainer);
+                });
+            }
+
+            // Función para obtener nombre de posición
+            function getPositionName(position) {
+                switch (position) {
+                    case 'GK': return 'POR';
+                    case 'DEF': return 'DEF';
+                    case 'MID': return 'MED';
+                    case 'DEL': return 'DEL';
+                    default: return '';
+                }
+            }
+
+            // Drag and drop functions
+            function dragStart(e) {
+                const playerElement = e.target;
+                e.dataTransfer.setData(
+                    'text/plain',
+                    JSON.stringify({
+                        number: playerElement.dataset.number,
+                        position: playerElement.dataset.position,
+                        name: playerElement.dataset.name,
+                        teamColor: playerElement.dataset.teamColor,
+                        elementId: playerElement.id,
+                    })
+                );
+            }
+
+            field.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+
+            field.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+
+                // Verificar si el jugador ya está en el campo
+                const existingPlayer = playersOnField.find(
+                    (p) => p.number === data.number && p.elementId === data.elementId
+                );
+                if (existingPlayer) {
+                    // Mover el jugador existente a la nueva posición
+                    existingPlayer.element.style.left = `${e.clientX - field.getBoundingClientRect().left - 40}px`;
+                    existingPlayer.element.style.top = `${e.clientY - field.getBoundingClientRect().top - 40}px`;
+                    return;
+                }
+
+                // Ocultar el jugador de la lista de disponibles
+                const playerElement = document.getElementById(data.elementId);
+                if (playerElement) {
+                    playerElement.style.display = 'none';
+                }
+
+                // Crear contenedor para el jugador en el campo
+                const playerContainer = document.createElement('div');
+                playerContainer.className = 'player-container';
+                playerContainer.dataset.number = data.number;
+                playerContainer.dataset.position = data.position;
+                playerContainer.dataset.elementId = data.elementId;
+
+                // Crear círculo del jugador
+                const playerCircle = document.createElement('div');
+                playerCircle.className = `player-circle ${data.position.toLowerCase()}`;
+                playerCircle.textContent = data.number;
+                playerCircle.style.backgroundColor = data.position === 'GK' ? '#1b1a19' : data.teamColor;
+
+                // Crear nombre del jugador
+                const playerName = document.createElement('div');
+                playerName.className = 'player-name';
+                playerName.textContent = data.name;
+
+                // Agregar elementos al contenedor
+                playerContainer.appendChild(playerCircle);
+                playerContainer.appendChild(playerName);
+
+                // Posición inicial donde se soltó
+                playerContainer.style.left = `${e.clientX - field.getBoundingClientRect().left - 40}px`;
+                playerContainer.style.top = `${e.clientY - field.getBoundingClientRect().top - 40}px`;
+
+                // Hacer el jugador arrastrable
+                makeDraggable(playerContainer);
+
+                // Agregar evento de doble clic para eliminar jugador del campo
+                playerContainer.addEventListener('dblclick', function() {
+                    field.removeChild(playerContainer);
+                    playersOnField = playersOnField.filter(
+                        (p) => p.elementId !== data.elementId
+                    );
+
+                    // Mostrar el jugador en la lista de disponibles
+                    const originalPlayer = document.getElementById(data.elementId);
+                    if (originalPlayer) {
+                        originalPlayer.style.display = 'flex';
+                    }
+                });
+
+                field.appendChild(playerContainer);
+
+                playersOnField.push({
+                    number: data.number,
+                    position: data.position,
+                    name: data.name,
+                    element: playerContainer,
+                    elementId: data.elementId,
+                });
+            });
+
+            // Función para hacer elementos arrastrables
+            function makeDraggable(element) {
+                let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+                element.onmousedown = dragMouseDown;
+
+                function dragMouseDown(e) {
+                    e = e || window.event;
+                    e.preventDefault();
+
+                    // Obtener la posición inicial del ratón
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+
+                    document.onmouseup = closeDragElement;
+                    document.onmousemove = elementDrag;
+                }
+
+                function elementDrag(e) {
+                    e = e || window.event;
+                    e.preventDefault();
+
+                    // Calcular la nueva posición
+                    pos1 = pos3 - e.clientX;
+                    pos2 = pos4 - e.clientY;
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+
+                    // Establecer la nueva posición del elemento
+                    const newTop = element.offsetTop - pos2;
+                    const newLeft = element.offsetLeft - pos1;
+
+                    // Limitar al área del campo
+                    const fieldRect = field.getBoundingClientRect();
+                    const elementRect = element.getBoundingClientRect();
+
+                    if (newTop >= 0 && newTop <= fieldRect.height - elementRect.height) {
+                        element.style.top = newTop + 'px';
+                    }
+
+                    if (newLeft >= 0 && newLeft <= fieldRect.width - elementRect.width) {
+                        element.style.left = newLeft + 'px';
+                    }
+                }
+
+                function closeDragElement() {
+                    // Detener el movimiento
+                    document.onmouseup = null;
+                    document.onmousemove = null;
+                }
+            }
+
+            // Tabs functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach((btn) => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+
+                    // Update active tab button
+                    tabBtns.forEach((b) => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Update active tab content
+                    document.querySelectorAll('.tab-content').forEach((content) => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Reserva de canchas
+            const reservationTypeBtns = document.querySelectorAll('[data-reservation]');
+            reservationTypeBtns.forEach((btn) => {
+                btn.addEventListener('click', function() {
+                    reservationTypeBtns.forEach((b) => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Abrir modal de reserva
+            document.getElementById('openReservationBtn').addEventListener('click', function() {
+                document.getElementById('reservationOverlay').style.display = 'block';
+                document.getElementById('reservationCard').style.display = 'block';
+            });
+
+            // Cerrar modal de reserva
+            document.getElementById('closeReservation').addEventListener('click', function() {
+                document.getElementById('reservationOverlay').style.display = 'none';
+                document.getElementById('reservationCard').style.display = 'none';
+            });
+
+            document.getElementById('reservationOverlay').addEventListener('click', function() {
+                document.getElementById('reservationOverlay').style.display = 'none';
+                document.getElementById('reservationCard').style.display = 'none';
+            });
+
+            // Confirmar reserva
+            document.getElementById('confirmReservation').addEventListener('click', function() {
+                const date = document.getElementById('reservation-date').value;
+                const time = document.getElementById('reservation-time').value;
+                const phone = document.getElementById('reservation-phone').value;
+                const duration = document.getElementById('reservation-duration').value;
+
+                if (!date || !time || !phone) {
+                    alert('Por favor completa todos los campos requeridos');
+                    return;
+                }
+
+                // Obtener tipo de cancha seleccionada
+                let fieldType = 'micro';
+                const activeBtn = document.querySelector('[data-reservation].active');
+                if (activeBtn) {
+                    fieldType = activeBtn.dataset.reservation;
+                }
+
+                // Aquí normalmente enviarías la reserva a un servidor
+                alert(`Reserva confirmada para ${date} a las ${time} (${duration} horas) en cancha de ${fieldType}. Teléfono: ${phone}`);
+
+                // Cerrar modal
+                document.getElementById('reservationOverlay').style.display = 'none';
+                document.getElementById('reservationCard').style.display = 'none';
+
+                // Limpiar formulario
+                document.getElementById('reservation-date').value = '';
+                document.getElementById('reservation-time').value = '';
+                document.getElementById('reservation-phone').value = '';
+            });
+
+            // Inicializar dorsales
+            document.querySelectorAll('.player-number').forEach((input, index) => {
+                input.value = index < 11 ? index + 1 : index - 10;
+            });
+        });
+
+        // Credenciales de administrador
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'torneo2025'
+        };
+
+        // Elementos del login
+        const loginContainer = document.getElementById('loginContainer');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Elementos del registro
+        const registerContainer = document.getElementById('registerContainer');
+        const adminRegisterBtn = document.getElementById('adminRegisterBtn');
+        const goToRegister = document.getElementById('goToRegister');
+        const goToLogin = document.getElementById('goToLogin');
+        const nextToStep2 = document.getElementById('nextToStep2');
+        const nextToStep3 = document.getElementById('nextToStep3');
+        const backToStep1 = document.getElementById('backToStep1');
+        const backToStep2 = document.getElementById('backToStep2');
+        const completeRegistration = document.getElementById('completeRegistration');
+        const registerErrorMessage = document.getElementById('registerErrorMessage');
+        const registerSuccessMessage = document.getElementById('registerSuccessMessage');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const formStep1 = document.getElementById('formStep1');
+        const formStep2 = document.getElementById('formStep2');
+        const formStep3 = document.getElementById('formStep3');
+        const summaryUsername = document.getElementById('summaryUsername');
+        const summaryEmail = document.getElementById('summaryEmail');
+
+        // Evento para el botón de login
+        adminLoginBtn.addEventListener('click', function() {
+            loginContainer.style.display = 'flex';
+            registerContainer.style.display = 'none';
+        });
+
+        // Evento para el botón de registro
+        adminRegisterBtn.addEventListener('click', function() {
+            registerContainer.style.display = 'flex';
+            loginContainer.style.display = 'none';
+            resetRegistrationForm();
+        });
+
+        // Navegación entre formularios
+        goToRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginContainer.style.display = 'none';
+            registerContainer.style.display = 'flex';
+            resetRegistrationForm();
+        });
+
+        goToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            registerContainer.style.display = 'none';
+            loginContainer.style.display = 'flex';
+        });
+
+        // Navegación entre pasos del registro
+        nextToStep2.addEventListener('click', function() {
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (username === '' || email === '' || password === '' || confirmPassword === '') {
+                registerErrorMessage.textContent = 'Todos los campos son obligatorios';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                registerErrorMessage.textContent = 'Las contraseñas no coinciden';
+                return;
+            }
+
+            if (password.length < 6) {
+                registerErrorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres';
+                return;
+            }
+
+            registerErrorMessage.textContent = '';
+            step1.classList.remove('active');
+            step1.classList.add('completed');
+            step2.classList.add('active');
+            formStep1.classList.remove('active');
+            formStep2.classList.add('active');
+        });
+
+        nextToStep3.addEventListener('click', function() {
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const cardHolder = document.getElementById('cardHolder').value.trim();
+            const cardExpiry = document.getElementById('cardExpiry').value.trim();
+            const cardCvv = document.getElementById('cardCvv').value.trim();
+
+            if (cardNumber === '' || cardHolder === '' || cardExpiry === '' || cardCvv === '') {
+                registerErrorMessage.textContent = 'Todos los campos de tarjeta son obligatorios';
+                return;
+            }
+
+            if (cardNumber.replace(/\s/g, '').length !== 16) {
+                registerErrorMessage.textContent = 'El número de tarjeta debe tener 16 dígitos';
+                return;
+            }
+
+            if (cardCvv.length !== 3) {
+                registerErrorMessage.textContent = 'El CVV debe tener 3 dígitos';
+                return;
+            }
+
+            registerErrorMessage.textContent = '';
+            step2.classList.remove('active');
+            step2.classList.add('completed');
+            step3.classList.add('active');
+            formStep2.classList.remove('active');
+            formStep3.classList.add('active');
+
+            // Llenar resumen
+            summaryUsername.textContent = document.getElementById('regUsername').value;
+            summaryEmail.textContent = document.getElementById('regEmail').value;
+        });
+
+        backToStep1.addEventListener('click', function() {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            step1.classList.remove('completed');
+            formStep2.classList.remove('active');
+            formStep1.classList.add('active');
+        });
+
+        backToStep2.addEventListener('click', function() {
+            step3.classList.remove('active');
+            step2.classList.add('active');
+            step2.classList.remove('completed');
+            formStep3.classList.remove('active');
+            formStep2.classList.add('active');
+        });
+
+        completeRegistration.addEventListener('click', function() {
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            // Guardar la nueva cuenta (en un caso real, esto se enviaría a un servidor)
+            const newAdmin = {
+                username: username,
+                password: password,
+                email: email,
+                registeredAt: new Date().toISOString()
+            };
+
+            // Guardar en localStorage
+            let admins = JSON.parse(localStorage.getItem('adminAccounts') || '[]');
+            admins.push(newAdmin);
+            localStorage.setItem('adminAccounts', JSON.stringify(admins));
+
+            registerSuccessMessage.textContent = '¡Registro completado con éxito! Ahora puedes iniciar sesión.';
+            
+            // Limpiar formulario después de 2 segundos y volver al login
+            setTimeout(function() {
+                registerContainer.style.display = 'none';
+                resetRegistrationForm();
+                registerSuccessMessage.textContent = '';
+            }, 2000);
+        });
+
+        // Función para resetear el formulario de registro
+        function resetRegistrationForm() {
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('cardHolder').value = '';
+            document.getElementById('cardExpiry').value = '';
+            document.getElementById('cardCvv').value = '';
+            registerErrorMessage.textContent = '';
+            
+            step1.classList.add('active');
+            step1.classList.remove('completed');
+            step2.classList.remove('active');
+            step2.classList.remove('completed');
+            step3.classList.remove('active');
+            
+            formStep1.classList.add('active');
+            formStep2.classList.remove('active');
+            formStep3.classList.remove('active');
+        }
+
+        loginBtn.addEventListener('click', function() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (username === '' || password === '') {
+                errorMessage.textContent = 'Por favor ingresa usuario y contraseña';
+                return;
+            }
+
+            // Verificar credenciales predeterminadas
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                // Credenciales correctas
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('adminUsername', username);
+                loginContainer.style.display = 'none';
+                errorMessage.textContent = '';
+                alert('Inicio de sesión exitoso como administrador');
+                checkAdminSession();
+                return;
+            }
+
+            // Verificar cuentas registradas
+            const admins = JSON.parse(localStorage.getItem('adminAccounts') || '[]');
+            const foundAdmin = admins.find(admin => admin.username === username && admin.password === password);
+            
+            if (foundAdmin) {
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('adminUsername', username);
+                loginContainer.style.display = 'none';
+                errorMessage.textContent = '';
+                alert('Inicio de sesión exitoso como administrador');
+                checkAdminSession();
+            } else {
+                errorMessage.textContent = 'Usuario o contraseña incorrectos';
+            }
+        });
+
+        // Formatear número de tarjeta
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 16) value = value.slice(0, 16);
+            
+            // Formatear con espacios cada 4 dígitos
+            let formattedValue = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formattedValue += ' ';
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue;
+        });
+
+        // Formatear fecha de expiración
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 4) value = value.slice(0, 4);
+            
+            if (value.length > 2) {
+                e.target.value = value.slice(0, 2) + '/' + value.slice(2);
+            } else {
+                e.target.value = value;
+            }
+        });
+    </script>
+</body>
+</html>
